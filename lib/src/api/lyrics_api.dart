@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/lyric_dto.dart';
@@ -143,11 +142,7 @@ class LyricsApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<LyricDto, LyricDto>(
-              rawData,
-              'LyricDto',
-              growable: true,
-            );
+          : LyricDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -230,11 +225,7 @@ class LyricsApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<LyricDto, LyricDto>(
-              rawData,
-              'LyricDto',
-              growable: true,
-            );
+          : LyricDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -317,11 +308,7 @@ class LyricsApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<LyricDto, LyricDto>(
-              rawData,
-              'LyricDto',
-              growable: true,
-            );
+          : LyricDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -404,11 +391,13 @@ class LyricsApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<RemoteLyricInfoDto>, RemoteLyricInfoDto>(
-              rawData,
-              'List<RemoteLyricInfoDto>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<RemoteLyricInfoDto>(
+                  (value) => RemoteLyricInfoDto.fromJson(
+                    value as Map<String, dynamic>,
+                  ),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -517,11 +506,7 @@ class LyricsApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<LyricDto, LyricDto>(
-              rawData,
-              'LyricDto',
-              growable: true,
-            );
+          : LyricDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

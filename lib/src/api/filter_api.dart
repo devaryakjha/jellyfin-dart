@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/base_item_kind.dart';
@@ -106,11 +105,7 @@ class FilterApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<QueryFilters, QueryFilters>(
-              rawData,
-              'QueryFilters',
-              growable: true,
-            );
+          : QueryFilters.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -202,11 +197,7 @@ class FilterApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<QueryFiltersLegacy, QueryFiltersLegacy>(
-              rawData,
-              'QueryFiltersLegacy',
-              growable: true,
-            );
+          : QueryFiltersLegacy.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/base_item_dto_query_result.dart';
@@ -182,11 +181,7 @@ class PlaylistsApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PlaylistCreationResult, PlaylistCreationResult>(
-              rawData,
-              'PlaylistCreationResult',
-              growable: true,
-            );
+          : PlaylistCreationResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -269,11 +264,7 @@ class PlaylistsApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PlaylistDto, PlaylistDto>(
-              rawData,
-              'PlaylistDto',
-              growable: true,
-            );
+          : PlaylistDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -384,11 +375,7 @@ class PlaylistsApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BaseItemDtoQueryResult, BaseItemDtoQueryResult>(
-              rawData,
-              'BaseItemDtoQueryResult',
-              growable: true,
-            );
+          : BaseItemDtoQueryResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -480,11 +467,7 @@ class PlaylistsApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PlaylistUserPermissions, PlaylistUserPermissions>(
-              rawData,
-              'PlaylistUserPermissions',
-              growable: true,
-            );
+          : PlaylistUserPermissions.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -567,11 +550,13 @@ class PlaylistsApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<PlaylistUserPermissions>, PlaylistUserPermissions>(
-              rawData,
-              'List<PlaylistUserPermissions>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<PlaylistUserPermissions>(
+                  (value) => PlaylistUserPermissions.fromJson(
+                    value as Map<String, dynamic>,
+                  ),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

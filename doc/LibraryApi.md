@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 ```
 
 All URIs are relative to *http://localhost*
@@ -15,6 +15,7 @@ Method | HTTP request | Description
 [**getCriticReviews**](LibraryApi.md#getcriticreviews) | **GET** /Items/{itemId}/CriticReviews | Gets critic review for an item.
 [**getDownload**](LibraryApi.md#getdownload) | **GET** /Items/{itemId}/Download | Downloads item media.
 [**getFile**](LibraryApi.md#getfile) | **GET** /Items/{itemId}/File | Get the original file of an item.
+[**getItemCollections**](LibraryApi.md#getitemcollections) | **GET** /Items/{itemId}/Collections | Gets the collections that include the specified item.
 [**getItemCounts**](LibraryApi.md#getitemcounts) | **GET** /Items/Counts | Get item counts.
 [**getLibraryOptionsInfo**](LibraryApi.md#getlibraryoptionsinfo) | **GET** /Libraries/AvailableOptions | Gets the library options info.
 [**getMediaFolders**](LibraryApi.md#getmediafolders) | **GET** /Library/MediaFolders | Gets all user media folders.
@@ -43,7 +44,7 @@ Deletes an item from the library and filesystem.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -87,7 +88,7 @@ Deletes items from the library and filesystem.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -131,7 +132,7 @@ Gets all parents of an item.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -178,7 +179,7 @@ Gets critic review for an item.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -223,7 +224,7 @@ Downloads item media.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -268,7 +269,7 @@ Get the original file of an item.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -306,6 +307,23 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getItemCollections**
+
+Returns a page of collections containing an item. The server must support `GET /Items/{itemId}/Collections`.
+
+```dart
+final response = await client.getLibraryApi().getItemCollections(
+  itemId: itemId,
+  userId: userId,
+  startIndex: 0,
+  limit: 20,
+  fields: [ItemFields.overview],
+);
+final collections = response.data?.items;
+```
+
+Only `itemId` is required. The response contains a [BaseItemDtoQueryResult](BaseItemDtoQueryResult.md).
+
 # **getItemCounts**
 > ItemCounts getItemCounts(userId, isFavorite)
 
@@ -313,7 +331,7 @@ Get item counts.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -360,7 +378,7 @@ Gets the library options info.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -407,7 +425,7 @@ Gets all user media folders.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -452,7 +470,7 @@ Gets a list of physical paths from virtual folders.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -493,7 +511,7 @@ Gets similar items.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -546,7 +564,7 @@ Gets similar items.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -599,7 +617,7 @@ Gets similar items.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -652,7 +670,7 @@ Gets similar items.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -705,7 +723,7 @@ Gets similar items.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -758,7 +776,7 @@ Gets similar items.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -811,7 +829,7 @@ Get theme songs and videos for an item.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -864,7 +882,7 @@ Get theme songs for an item.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -917,7 +935,7 @@ Get theme videos for an item.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -970,7 +988,7 @@ Reports that new movies have been added by an external source.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -1016,7 +1034,7 @@ Reports that new episodes of a series have been added by an external source.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -1060,7 +1078,7 @@ Reports that new movies have been added by an external source.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -1104,7 +1122,7 @@ Reports that new movies have been added by an external source.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -1150,7 +1168,7 @@ Reports that new episodes of a series have been added by an external source.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed
@@ -1194,7 +1212,7 @@ Starts a library scan.
 
 ### Example
 ```dart
-import 'package:jellyfin_dart/api.dart';
+import 'package:jellyfin_dart/jellyfin_dart.dart';
 // TODO Configure API key authorization: CustomAuthentication
 //defaultApiClient.getAuthentication<ApiKeyAuth>('CustomAuthentication').apiKey = 'YOUR_API_KEY';
 // uncomment below to setup prefix (e.g. Bearer) for API key, if needed

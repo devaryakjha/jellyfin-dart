@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/authentication_info_query_result.dart';
@@ -124,10 +123,9 @@ class ApiKeyApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AuthenticationInfoQueryResult,
-              AuthenticationInfoQueryResult
-            >(rawData, 'AuthenticationInfoQueryResult', growable: true);
+          : AuthenticationInfoQueryResult.fromJson(
+              rawData as Map<String, dynamic>,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

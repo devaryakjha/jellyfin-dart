@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/config_image_types.dart';
@@ -69,11 +68,7 @@ class TmdbApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<ConfigImageTypes, ConfigImageTypes>(
-              rawData,
-              'ConfigImageTypes',
-              growable: true,
-            );
+          : ConfigImageTypes.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

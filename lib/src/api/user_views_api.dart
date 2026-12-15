@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/base_item_dto_query_result.dart';
@@ -78,11 +77,13 @@ class UserViewsApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<SpecialViewOptionDto>, SpecialViewOptionDto>(
-              rawData,
-              'List<SpecialViewOptionDto>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<SpecialViewOptionDto>(
+                  (value) => SpecialViewOptionDto.fromJson(
+                    value as Map<String, dynamic>,
+                  ),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -175,11 +176,7 @@ class UserViewsApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BaseItemDtoQueryResult, BaseItemDtoQueryResult>(
-              rawData,
-              'BaseItemDtoQueryResult',
-              growable: true,
-            );
+          : BaseItemDtoQueryResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

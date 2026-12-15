@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'dart:typed_data';
@@ -1164,11 +1163,11 @@ class ImageApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<ImageInfo>, ImageInfo>(
-              rawData,
-              'List<ImageInfo>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<ImageInfo>(
+                  (value) => ImageInfo.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

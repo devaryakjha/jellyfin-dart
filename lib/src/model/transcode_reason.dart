@@ -59,7 +59,9 @@ enum TranscodeReason {
   @JsonValue(r'VideoCodecTagNotSupported')
   videoCodecTagNotSupported(r'VideoCodecTagNotSupported'),
   @JsonValue(r'StreamCountExceedsLimit')
-  streamCountExceedsLimit(r'StreamCountExceedsLimit');
+  streamCountExceedsLimit(r'StreamCountExceedsLimit'),
+  @JsonValue(r'VideoRotationNotSupported')
+  videoRotationNotSupported(r'VideoRotationNotSupported');
 
   const TranscodeReason(this.value);
 

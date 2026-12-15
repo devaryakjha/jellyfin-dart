@@ -59,6 +59,8 @@ generate:
 	@dart run tool/modify_api.dart
 	@printf "$(YELLOW)Step 6: Formatting generated files...$(NC)\n"
 	@dart format .
+	@dart tool/direct_decoders.dart
+	@dart format lib/src/api
 	@printf "$(YELLOW)Step 7: Auto fixing issues...$(NC)\n"
 	@dart fix --apply
 	@printf "$(YELLOW)Step 8: Generating *.g.dart files...$(NC)\n"

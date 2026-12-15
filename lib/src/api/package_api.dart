@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/package_info.dart';
@@ -141,11 +140,7 @@ class PackageApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PackageInfo, PackageInfo>(
-              rawData,
-              'PackageInfo',
-              growable: true,
-            );
+          : PackageInfo.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -221,11 +216,12 @@ class PackageApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<PackageInfo>, PackageInfo>(
-              rawData,
-              'List<PackageInfo>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<PackageInfo>(
+                  (value) =>
+                      PackageInfo.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -301,11 +297,12 @@ class PackageApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<RepositoryInfo>, RepositoryInfo>(
-              rawData,
-              'List<RepositoryInfo>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<RepositoryInfo>(
+                  (value) =>
+                      RepositoryInfo.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

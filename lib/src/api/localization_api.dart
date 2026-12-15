@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/country_info.dart';
@@ -72,11 +71,12 @@ class LocalizationApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<CountryInfo>, CountryInfo>(
-              rawData,
-              'List<CountryInfo>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<CountryInfo>(
+                  (value) =>
+                      CountryInfo.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -152,11 +152,11 @@ class LocalizationApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<CultureDto>, CultureDto>(
-              rawData,
-              'List<CultureDto>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<CultureDto>(
+                  (value) => CultureDto.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -232,11 +232,13 @@ class LocalizationApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<LocalizationOption>, LocalizationOption>(
-              rawData,
-              'List<LocalizationOption>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<LocalizationOption>(
+                  (value) => LocalizationOption.fromJson(
+                    value as Map<String, dynamic>,
+                  ),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -312,11 +314,12 @@ class LocalizationApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<ParentalRating>, ParentalRating>(
-              rawData,
-              'List<ParentalRating>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<ParentalRating>(
+                  (value) =>
+                      ParentalRating.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

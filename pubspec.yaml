@@ -1,6 +1,6 @@
 name: jellyfin_dart
-version: 0.1.2
-description: Auto-generated Dart client for Jellyfin Media Server API (v10.11.0). Provides type-safe access to all Jellyfin endpoints with full API coverage.
+version: 0.2.0
+description: Typed Jellyfin Media Server client for Dart and Flutter with Dio, MediaBrowser authentication and tree-shakable response decoding.
 homepage: https://github.com/devaryakjha/jellyfin-dart
 repository: https://github.com/devaryakjha/jellyfin-dart
 issue_tracker: https://github.com/devaryakjha/jellyfin-dart/issues
@@ -15,7 +15,7 @@ dependencies:
   json_annotation: '^4.9.0'
 
 dev_dependencies:
-  build_runner: any
+  build_runner: ^2.7.0
   copy_with_extension_gen: ^10.0.1
   json_serializable: '^6.9.3'
-  test: '^1.16.0'
+  test: ^1.25.0

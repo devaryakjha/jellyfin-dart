@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'dart:typed_data';
@@ -222,11 +221,7 @@ class MediaInfoApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PlaybackInfoResponse, PlaybackInfoResponse>(
-              rawData,
-              'PlaybackInfoResponse',
-              growable: true,
-            );
+          : PlaybackInfoResponse.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -382,11 +377,7 @@ class MediaInfoApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PlaybackInfoResponse, PlaybackInfoResponse>(
-              rawData,
-              'PlaybackInfoResponse',
-              growable: true,
-            );
+          : PlaybackInfoResponse.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -527,11 +518,7 @@ class MediaInfoApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<LiveStreamResponse, LiveStreamResponse>(
-              rawData,
-              'LiveStreamResponse',
-              growable: true,
-            );
+          : LiveStreamResponse.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

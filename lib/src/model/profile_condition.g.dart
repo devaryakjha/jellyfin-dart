@@ -166,4 +166,5 @@ const _$ProfileConditionValueEnumMap = {
   ProfileConditionValue.audioBitDepth: 'AudioBitDepth',
   ProfileConditionValue.videoRangeType: 'VideoRangeType',
   ProfileConditionValue.numStreams: 'NumStreams',
+  ProfileConditionValue.videoRotation: 'VideoRotation',
 };
