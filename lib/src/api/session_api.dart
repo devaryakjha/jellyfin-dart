@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/base_item_kind.dart';
@@ -214,11 +213,11 @@ class SessionApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<NameIdPair>, NameIdPair>(
-              rawData,
-              'List<NameIdPair>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<NameIdPair>(
+                  (value) => NameIdPair.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -294,11 +293,11 @@ class SessionApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<NameIdPair>, NameIdPair>(
-              rawData,
-              'List<NameIdPair>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<NameIdPair>(
+                  (value) => NameIdPair.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -389,11 +388,12 @@ class SessionApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<SessionInfoDto>, SessionInfoDto>(
-              rawData,
-              'List<SessionInfoDto>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<SessionInfoDto>(
+                  (value) =>
+                      SessionInfoDto.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

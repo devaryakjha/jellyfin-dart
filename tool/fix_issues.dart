@@ -1,35 +1,7 @@
 import 'dart:io';
 
 void main() async {
-  // Fix 1: TranscodingInfoTranscodeReasonsEnumsEnum
-  await fixTranscodingInfo();
-
-  print('\n');
-
-  // Fix 2: String to enum type assignment issues
   await fixStringToEnumIssues();
-}
-
-Future<void> fixTranscodingInfo() async {
-  final file = File('lib/src/model/transcoding_info.dart');
-
-  if (!await file.exists()) {
-    print('File not found: ${file.path}');
-    return;
-  }
-
-  String content = await file.readAsString();
-
-  String updatedContent = content.replaceAll(
-    'TranscodingInfoTranscodeReasonsEnumsEnum',
-    'TranscodingInfoTranscodeReasonsEnum',
-  );
-
-  await file.writeAsString(updatedContent);
-
-  print(
-    'Successfully replaced TranscodingInfoTranscodeReasonsEnumsEnum with TranscodingInfoTranscodeReasonsEnum',
-  );
 }
 
 Future<void> fixStringToEnumIssues() async {

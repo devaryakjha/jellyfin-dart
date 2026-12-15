@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/authenticate_user_by_name.dart';
@@ -87,11 +86,7 @@ class UserApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<AuthenticationResult, AuthenticationResult>(
-              rawData,
-              'AuthenticationResult',
-              growable: true,
-            );
+          : AuthenticationResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -174,11 +169,7 @@ class UserApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<AuthenticationResult, AuthenticationResult>(
-              rawData,
-              'AuthenticationResult',
-              growable: true,
-            );
+          : AuthenticationResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -271,7 +262,7 @@ class UserApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<UserDto, UserDto>(rawData, 'UserDto', growable: true);
+          : UserDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -411,11 +402,7 @@ class UserApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<ForgotPasswordResult, ForgotPasswordResult>(
-              rawData,
-              'ForgotPasswordResult',
-              growable: true,
-            );
+          : ForgotPasswordResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -498,11 +485,7 @@ class UserApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PinRedeemResult, PinRedeemResult>(
-              rawData,
-              'PinRedeemResult',
-              growable: true,
-            );
+          : PinRedeemResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -578,7 +561,7 @@ class UserApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<UserDto, UserDto>(rawData, 'UserDto', growable: true);
+          : UserDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -644,11 +627,11 @@ class UserApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<UserDto>, UserDto>(
-              rawData,
-              'List<UserDto>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<UserDto>(
+                  (value) => UserDto.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -731,7 +714,7 @@ class UserApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<UserDto, UserDto>(rawData, 'UserDto', growable: true);
+          : UserDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -817,11 +800,11 @@ class UserApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<UserDto>, UserDto>(
-              rawData,
-              'List<UserDto>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<UserDto>(
+                  (value) => UserDto.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

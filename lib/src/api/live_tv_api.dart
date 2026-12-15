@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'dart:typed_data';
@@ -124,11 +123,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<ListingsProviderInfo, ListingsProviderInfo>(
-              rawData,
-              'ListingsProviderInfo',
-              growable: true,
-            );
+          : ListingsProviderInfo.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -221,11 +216,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<TunerHostInfo, TunerHostInfo>(
-              rawData,
-              'TunerHostInfo',
-              growable: true,
-            );
+          : TunerHostInfo.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -723,11 +714,12 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<TunerHostInfo>, TunerHostInfo>(
-              rawData,
-              'List<TunerHostInfo>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<TunerHostInfo>(
+                  (value) =>
+                      TunerHostInfo.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -810,11 +802,12 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<TunerHostInfo>, TunerHostInfo>(
-              rawData,
-              'List<TunerHostInfo>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<TunerHostInfo>(
+                  (value) =>
+                      TunerHostInfo.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -904,11 +897,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BaseItemDto, BaseItemDto>(
-              rawData,
-              'BaseItemDto',
-              growable: true,
-            );
+          : BaseItemDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -991,11 +980,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<ChannelMappingOptionsDto, ChannelMappingOptionsDto>(
-              rawData,
-              'ChannelMappingOptionsDto',
-              growable: true,
-            );
+          : ChannelMappingOptionsDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1071,11 +1056,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<ListingsProviderInfo, ListingsProviderInfo>(
-              rawData,
-              'ListingsProviderInfo',
-              growable: true,
-            );
+          : ListingsProviderInfo.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1158,11 +1139,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<SeriesTimerInfoDto, SeriesTimerInfoDto>(
-              rawData,
-              'SeriesTimerInfoDto',
-              growable: true,
-            );
+          : SeriesTimerInfoDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1238,11 +1215,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<GuideInfo, GuideInfo>(
-              rawData,
-              'GuideInfo',
-              growable: true,
-            );
+          : GuideInfo.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1334,11 +1307,11 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<NameIdPair>, NameIdPair>(
-              rawData,
-              'List<NameIdPair>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<NameIdPair>(
+                  (value) => NameIdPair.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1635,11 +1608,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BaseItemDtoQueryResult, BaseItemDtoQueryResult>(
-              rawData,
-              'BaseItemDtoQueryResult',
-              growable: true,
-            );
+          : BaseItemDtoQueryResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1715,11 +1684,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<LiveTvInfo, LiveTvInfo>(
-              rawData,
-              'LiveTvInfo',
-              growable: true,
-            );
+          : LiveTvInfo.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1881,11 +1846,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BaseItemDtoQueryResult, BaseItemDtoQueryResult>(
-              rawData,
-              'BaseItemDtoQueryResult',
-              growable: true,
-            );
+          : BaseItemDtoQueryResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1975,11 +1936,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BaseItemDto, BaseItemDto>(
-              rawData,
-              'BaseItemDto',
-              growable: true,
-            );
+          : BaseItemDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -2072,11 +2029,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BaseItemDtoQueryResult, BaseItemDtoQueryResult>(
-              rawData,
-              'BaseItemDtoQueryResult',
-              growable: true,
-            );
+          : BaseItemDtoQueryResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -2208,11 +2161,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BaseItemDtoQueryResult, BaseItemDtoQueryResult>(
-              rawData,
-              'BaseItemDtoQueryResult',
-              growable: true,
-            );
+          : BaseItemDtoQueryResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -2302,11 +2251,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BaseItemDto, BaseItemDto>(
-              rawData,
-              'BaseItemDto',
-              growable: true,
-            );
+          : BaseItemDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -2389,11 +2334,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BaseItemDtoQueryResult, BaseItemDtoQueryResult>(
-              rawData,
-              'BaseItemDtoQueryResult',
-              growable: true,
-            );
+          : BaseItemDtoQueryResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -2535,11 +2476,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BaseItemDtoQueryResult, BaseItemDtoQueryResult>(
-              rawData,
-              'BaseItemDtoQueryResult',
-              growable: true,
-            );
+          : BaseItemDtoQueryResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -2677,11 +2614,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BaseItemDtoQueryResult, BaseItemDtoQueryResult>(
-              rawData,
-              'BaseItemDtoQueryResult',
-              growable: true,
-            );
+          : BaseItemDtoQueryResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -2805,11 +2738,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BaseItemDtoQueryResult, BaseItemDtoQueryResult>(
-              rawData,
-              'BaseItemDtoQueryResult',
-              growable: true,
-            );
+          : BaseItemDtoQueryResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -2967,11 +2896,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<SeriesTimerInfoDto, SeriesTimerInfoDto>(
-              rawData,
-              'SeriesTimerInfoDto',
-              growable: true,
-            );
+          : SeriesTimerInfoDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -3057,10 +2982,9 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              SeriesTimerInfoDtoQueryResult,
-              SeriesTimerInfoDtoQueryResult
-            >(rawData, 'SeriesTimerInfoDtoQueryResult', growable: true);
+          : SeriesTimerInfoDtoQueryResult.fromJson(
+              rawData as Map<String, dynamic>,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -3143,11 +3067,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<TimerInfoDto, TimerInfoDto>(
-              rawData,
-              'TimerInfoDto',
-              growable: true,
-            );
+          : TimerInfoDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -3239,11 +3159,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<TimerInfoDtoQueryResult, TimerInfoDtoQueryResult>(
-              rawData,
-              'TimerInfoDtoQueryResult',
-              growable: true,
-            );
+          : TimerInfoDtoQueryResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -3319,11 +3235,11 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<NameIdPair>, NameIdPair>(
-              rawData,
-              'List<NameIdPair>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<NameIdPair>(
+                  (value) => NameIdPair.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -3473,11 +3389,7 @@ class LiveTvApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<TunerChannelMapping, TunerChannelMapping>(
-              rawData,
-              'TunerChannelMapping',
-              growable: true,
-            );
+          : TunerChannelMapping.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

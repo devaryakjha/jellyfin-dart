@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'dart:typed_data';
@@ -207,9 +206,7 @@ class PluginsApi {
 
     try {
       final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+      _responseData = rawData == null ? null : rawData;
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -433,11 +430,11 @@ class PluginsApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<PluginInfo>, PluginInfo>(
-              rawData,
-              'List<PluginInfo>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<PluginInfo>(
+                  (value) => PluginInfo.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/item_fields.dart';
@@ -89,11 +88,12 @@ class MoviesApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<RecommendationDto>, RecommendationDto>(
-              rawData,
-              'List<RecommendationDto>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<RecommendationDto>(
+                  (value) =>
+                      RecommendationDto.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/backup_manifest_dto.dart';
@@ -88,11 +87,7 @@ class BackupApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BackupManifestDto, BackupManifestDto>(
-              rawData,
-              'BackupManifestDto',
-              growable: true,
-            );
+          : BackupManifestDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -173,11 +168,7 @@ class BackupApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BackupManifestDto, BackupManifestDto>(
-              rawData,
-              'BackupManifestDto',
-              growable: true,
-            );
+          : BackupManifestDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -253,11 +244,12 @@ class BackupApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<BackupManifestDto>, BackupManifestDto>(
-              rawData,
-              'List<BackupManifestDto>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<BackupManifestDto>(
+                  (value) =>
+                      BackupManifestDto.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

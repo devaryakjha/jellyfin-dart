@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'dart:typed_data';
@@ -286,11 +285,11 @@ class SubtitleApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<FontFile>, FontFile>(
-              rawData,
-              'List<FontFile>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<FontFile>(
+                  (value) => FontFile.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -836,11 +835,13 @@ class SubtitleApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<RemoteSubtitleInfo>, RemoteSubtitleInfo>(
-              rawData,
-              'List<RemoteSubtitleInfo>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<RemoteSubtitleInfo>(
+                  (value) => RemoteSubtitleInfo.fromJson(
+                    value as Map<String, dynamic>,
+                  ),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

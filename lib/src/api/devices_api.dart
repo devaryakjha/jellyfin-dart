@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/device_info_dto.dart';
@@ -131,11 +130,7 @@ class DevicesApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<DeviceInfoDto, DeviceInfoDto>(
-              rawData,
-              'DeviceInfoDto',
-              growable: true,
-            );
+          : DeviceInfoDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -216,11 +211,7 @@ class DevicesApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<DeviceOptionsDto, DeviceOptionsDto>(
-              rawData,
-              'DeviceOptionsDto',
-              growable: true,
-            );
+          : DeviceOptionsDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -303,11 +294,7 @@ class DevicesApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<DeviceInfoDtoQueryResult, DeviceInfoDtoQueryResult>(
-              rawData,
-              'DeviceInfoDtoQueryResult',
-              growable: true,
-            );
+          : DeviceInfoDtoQueryResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

@@ -105,7 +105,11 @@ enum PersonKind {
 
   /// The person kind.
   @JsonValue(r'Translator')
-  translator(r'Translator');
+  translator(r'Translator'),
+
+  /// The person kind.
+  @JsonValue(r'Narrator')
+  narrator(r'Narrator');
 
   const PersonKind(this.value);
 

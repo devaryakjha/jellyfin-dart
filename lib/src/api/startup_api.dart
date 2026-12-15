@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/startup_configuration_dto.dart';
@@ -121,11 +120,7 @@ class StartupApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<StartupUserDto, StartupUserDto>(
-              rawData,
-              'StartupUserDto',
-              growable: true,
-            );
+          : StartupUserDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -201,11 +196,7 @@ class StartupApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<StartupUserDto, StartupUserDto>(
-              rawData,
-              'StartupUserDto',
-              growable: true,
-            );
+          : StartupUserDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -281,11 +272,7 @@ class StartupApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<StartupConfigurationDto, StartupConfigurationDto>(
-              rawData,
-              'StartupConfigurationDto',
-              growable: true,
-            );
+          : StartupConfigurationDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

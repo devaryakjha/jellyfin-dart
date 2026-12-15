@@ -1,3 +1,11 @@
+## 0.2.0
+
+- Decode each response directly so unused model decoders can be tree-shaken. Raw plugin configuration now accepts arbitrary JSON.
+- Add `LibraryApi.getItemCollections` for servers supporting `GET /Items/{itemId}/Collections`. Keep the existing endpoint groups.
+- Support narrator and video rotation enum values. Update exhaustive switches for the new cases.
+- **Breaking change** — `TranscodingInfo.transcodeReasons` now matches the server's JSON array. Replace scalar `TranscodingInfoTranscodeReasonsEnum` values with a list of `TranscodeReason` values. For example, use `info.transcodeReasons?.contains(TranscodeReason.videoCodecNotSupported) ?? false`.
+- Keep MediaBrowser authentication available with custom Dio interceptors. Custom interceptors added through the constructor can now see the Authorization header. Redact it from logs.
+
 ## 0.1.2
 
 Expose `MediaBrowserAuth` to public

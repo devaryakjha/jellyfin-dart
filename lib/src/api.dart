@@ -83,9 +83,12 @@ class JellyfinDart {
                receiveTimeout: const Duration(milliseconds: 3000),
              ),
            ) {
-    if (interceptors == null) {
+    if (!this.dio.interceptors.any((i) => i is MediaBrowserAuthInterceptor) &&
+        !(interceptors?.any((i) => i is MediaBrowserAuthInterceptor) ??
+            false)) {
       this.dio.interceptors.add(MediaBrowserAuthInterceptor());
-    } else {
+    }
+    if (interceptors != null) {
       this.dio.interceptors.addAll(interceptors);
     }
   }

@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/base_item_dto.dart';
@@ -77,11 +76,7 @@ class ItemUpdateApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<MetadataEditorInfo, MetadataEditorInfo>(
-              rawData,
-              'MetadataEditorInfo',
-              growable: true,
-            );
+          : MetadataEditorInfo.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

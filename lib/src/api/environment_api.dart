@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/default_directory_browser_info_dto.dart';
@@ -71,10 +70,9 @@ class EnvironmentApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              DefaultDirectoryBrowserInfoDto,
-              DefaultDirectoryBrowserInfoDto
-            >(rawData, 'DefaultDirectoryBrowserInfoDto', growable: true);
+          : DefaultDirectoryBrowserInfoDto.fromJson(
+              rawData as Map<String, dynamic>,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -163,11 +161,13 @@ class EnvironmentApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<FileSystemEntryInfo>, FileSystemEntryInfo>(
-              rawData,
-              'List<FileSystemEntryInfo>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<FileSystemEntryInfo>(
+                  (value) => FileSystemEntryInfo.fromJson(
+                    value as Map<String, dynamic>,
+                  ),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -243,11 +243,13 @@ class EnvironmentApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<FileSystemEntryInfo>, FileSystemEntryInfo>(
-              rawData,
-              'List<FileSystemEntryInfo>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<FileSystemEntryInfo>(
+                  (value) => FileSystemEntryInfo.fromJson(
+                    value as Map<String, dynamic>,
+                  ),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -324,11 +326,13 @@ class EnvironmentApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<FileSystemEntryInfo>, FileSystemEntryInfo>(
-              rawData,
-              'List<FileSystemEntryInfo>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<FileSystemEntryInfo>(
+                  (value) => FileSystemEntryInfo.fromJson(
+                    value as Map<String, dynamic>,
+                  ),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -407,9 +411,7 @@ class EnvironmentApi {
 
     try {
       final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<String, String>(rawData, 'String', growable: true);
+      _responseData = rawData == null ? null : '$rawData';
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

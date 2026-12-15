@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/album_info_remote_search_query.dart';
@@ -181,11 +180,13 @@ class ItemLookupApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<RemoteSearchResult>, RemoteSearchResult>(
-              rawData,
-              'List<RemoteSearchResult>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<RemoteSearchResult>(
+                  (value) => RemoteSearchResult.fromJson(
+                    value as Map<String, dynamic>,
+                  ),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -278,11 +279,13 @@ class ItemLookupApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<RemoteSearchResult>, RemoteSearchResult>(
-              rawData,
-              'List<RemoteSearchResult>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<RemoteSearchResult>(
+                  (value) => RemoteSearchResult.fromJson(
+                    value as Map<String, dynamic>,
+                  ),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -365,11 +368,12 @@ class ItemLookupApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<ExternalIdInfo>, ExternalIdInfo>(
-              rawData,
-              'List<ExternalIdInfo>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<ExternalIdInfo>(
+                  (value) =>
+                      ExternalIdInfo.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -462,11 +466,13 @@ class ItemLookupApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<RemoteSearchResult>, RemoteSearchResult>(
-              rawData,
-              'List<RemoteSearchResult>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<RemoteSearchResult>(
+                  (value) => RemoteSearchResult.fromJson(
+                    value as Map<String, dynamic>,
+                  ),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -559,11 +565,13 @@ class ItemLookupApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<RemoteSearchResult>, RemoteSearchResult>(
-              rawData,
-              'List<RemoteSearchResult>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<RemoteSearchResult>(
+                  (value) => RemoteSearchResult.fromJson(
+                    value as Map<String, dynamic>,
+                  ),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -656,11 +664,13 @@ class ItemLookupApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<RemoteSearchResult>, RemoteSearchResult>(
-              rawData,
-              'List<RemoteSearchResult>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<RemoteSearchResult>(
+                  (value) => RemoteSearchResult.fromJson(
+                    value as Map<String, dynamic>,
+                  ),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -753,11 +763,13 @@ class ItemLookupApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<RemoteSearchResult>, RemoteSearchResult>(
-              rawData,
-              'List<RemoteSearchResult>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<RemoteSearchResult>(
+                  (value) => RemoteSearchResult.fromJson(
+                    value as Map<String, dynamic>,
+                  ),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -851,11 +863,13 @@ class ItemLookupApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<RemoteSearchResult>, RemoteSearchResult>(
-              rawData,
-              'List<RemoteSearchResult>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<RemoteSearchResult>(
+                  (value) => RemoteSearchResult.fromJson(
+                    value as Map<String, dynamic>,
+                  ),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -948,11 +962,13 @@ class ItemLookupApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<RemoteSearchResult>, RemoteSearchResult>(
-              rawData,
-              'List<RemoteSearchResult>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<RemoteSearchResult>(
+                  (value) => RemoteSearchResult.fromJson(
+                    value as Map<String, dynamic>,
+                  ),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1045,11 +1061,13 @@ class ItemLookupApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<RemoteSearchResult>, RemoteSearchResult>(
-              rawData,
-              'List<RemoteSearchResult>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<RemoteSearchResult>(
+                  (value) => RemoteSearchResult.fromJson(
+                    value as Map<String, dynamic>,
+                  ),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

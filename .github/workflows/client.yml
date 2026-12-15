@@ -1,0 +1,23 @@
+name: Client checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  client:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        sdk: ['3.9.4', stable]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ matrix.sdk }}
+      - run: dart pub get
+      - run: dart analyze
+      - run: dart test checks
+      - name: Check public server info snapshot size
+        run: |
+          dart compile aot-snapshot tool/size_probe.dart -o /tmp/client.aot
+          wc -c /tmp/client.aot
+          test "$(stat -c %s /tmp/client.aot)" -lt 2500000

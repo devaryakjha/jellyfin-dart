@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/base_item_dto.dart';
@@ -88,11 +87,7 @@ class UserLibraryApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<UserItemDataDto, UserItemDataDto>(
-              rawData,
-              'UserItemDataDto',
-              growable: true,
-            );
+          : UserItemDataDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -182,11 +177,7 @@ class UserLibraryApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BaseItemDtoQueryResult, BaseItemDtoQueryResult>(
-              rawData,
-              'BaseItemDtoQueryResult',
-              growable: true,
-            );
+          : BaseItemDtoQueryResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -276,11 +267,7 @@ class UserLibraryApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BaseItemDto, BaseItemDto>(
-              rawData,
-              'BaseItemDto',
-              growable: true,
-            );
+          : BaseItemDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -393,11 +380,12 @@ class UserLibraryApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<BaseItemDto>, BaseItemDto>(
-              rawData,
-              'List<BaseItemDto>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<BaseItemDto>(
+                  (value) =>
+                      BaseItemDto.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -487,11 +475,12 @@ class UserLibraryApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<BaseItemDto>, BaseItemDto>(
-              rawData,
-              'List<BaseItemDto>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<BaseItemDto>(
+                  (value) =>
+                      BaseItemDto.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -574,11 +563,7 @@ class UserLibraryApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BaseItemDto, BaseItemDto>(
-              rawData,
-              'BaseItemDto',
-              growable: true,
-            );
+          : BaseItemDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -668,11 +653,12 @@ class UserLibraryApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<BaseItemDto>, BaseItemDto>(
-              rawData,
-              'List<BaseItemDto>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<BaseItemDto>(
+                  (value) =>
+                      BaseItemDto.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -762,11 +748,7 @@ class UserLibraryApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<UserItemDataDto, UserItemDataDto>(
-              rawData,
-              'UserItemDataDto',
-              growable: true,
-            );
+          : UserItemDataDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -856,11 +838,7 @@ class UserLibraryApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<UserItemDataDto, UserItemDataDto>(
-              rawData,
-              'UserItemDataDto',
-              growable: true,
-            );
+          : UserItemDataDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -953,11 +931,7 @@ class UserLibraryApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<UserItemDataDto, UserItemDataDto>(
-              rawData,
-              'UserItemDataDto',
-              growable: true,
-            );
+          : UserItemDataDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

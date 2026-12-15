@@ -33,9 +33,7 @@ abstract class _$TranscodingInfoCWProxy {
     HardwareAccelerationType? hardwareAccelerationType,
   );
 
-  TranscodingInfo transcodeReasons(
-    TranscodingInfoTranscodeReasonsEnum? transcodeReasons,
-  );
+  TranscodingInfo transcodeReasons(List<TranscodeReason>? transcodeReasons);
 
   /// Creates a new instance with the provided field values.
   /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `TranscodingInfo(...).copyWith.fieldName(value)`.
@@ -57,7 +55,7 @@ abstract class _$TranscodingInfoCWProxy {
     int? height,
     int? audioChannels,
     HardwareAccelerationType? hardwareAccelerationType,
-    TranscodingInfoTranscodeReasonsEnum? transcodeReasons,
+    List<TranscodeReason>? transcodeReasons,
   });
 }
 
@@ -113,9 +111,8 @@ class _$TranscodingInfoCWProxyImpl implements _$TranscodingInfoCWProxy {
   ) => call(hardwareAccelerationType: hardwareAccelerationType);
 
   @override
-  TranscodingInfo transcodeReasons(
-    TranscodingInfoTranscodeReasonsEnum? transcodeReasons,
-  ) => call(transcodeReasons: transcodeReasons);
+  TranscodingInfo transcodeReasons(List<TranscodeReason>? transcodeReasons) =>
+      call(transcodeReasons: transcodeReasons);
 
   @override
   /// Creates a new instance with the provided field values.
@@ -193,7 +190,7 @@ class _$TranscodingInfoCWProxyImpl implements _$TranscodingInfoCWProxy {
       transcodeReasons: transcodeReasons == const $CopyWithPlaceholder()
           ? _value.transcodeReasons
           // ignore: cast_nullable_to_non_nullable
-          : transcodeReasons as TranscodingInfoTranscodeReasonsEnum?,
+          : transcodeReasons as List<TranscodeReason>?,
     );
   }
 }
@@ -241,10 +238,9 @@ TranscodingInfo _$TranscodingInfoFromJson(Map<String, dynamic> json) =>
           ),
           transcodeReasons: $checkedConvert(
             'TranscodeReasons',
-            (v) => $enumDecodeNullable(
-              _$TranscodingInfoTranscodeReasonsEnumEnumMap,
-              v,
-            ),
+            (v) => (v as List<dynamic>?)
+                ?.map((e) => $enumDecode(_$TranscodeReasonEnumMap, e))
+                .toList(),
           ),
         );
         return val;
@@ -266,25 +262,25 @@ TranscodingInfo _$TranscodingInfoFromJson(Map<String, dynamic> json) =>
       },
     );
 
-Map<String, dynamic> _$TranscodingInfoToJson(
-  TranscodingInfo instance,
-) => <String, dynamic>{
-  'AudioCodec': ?instance.audioCodec,
-  'VideoCodec': ?instance.videoCodec,
-  'Container': ?instance.container,
-  'IsVideoDirect': ?instance.isVideoDirect,
-  'IsAudioDirect': ?instance.isAudioDirect,
-  'Bitrate': ?instance.bitrate,
-  'Framerate': ?instance.framerate,
-  'CompletionPercentage': ?instance.completionPercentage,
-  'Width': ?instance.width,
-  'Height': ?instance.height,
-  'AudioChannels': ?instance.audioChannels,
-  'HardwareAccelerationType':
-      ?_$HardwareAccelerationTypeEnumMap[instance.hardwareAccelerationType],
-  'TranscodeReasons':
-      ?_$TranscodingInfoTranscodeReasonsEnumEnumMap[instance.transcodeReasons],
-};
+Map<String, dynamic> _$TranscodingInfoToJson(TranscodingInfo instance) =>
+    <String, dynamic>{
+      'AudioCodec': ?instance.audioCodec,
+      'VideoCodec': ?instance.videoCodec,
+      'Container': ?instance.container,
+      'IsVideoDirect': ?instance.isVideoDirect,
+      'IsAudioDirect': ?instance.isAudioDirect,
+      'Bitrate': ?instance.bitrate,
+      'Framerate': ?instance.framerate,
+      'CompletionPercentage': ?instance.completionPercentage,
+      'Width': ?instance.width,
+      'Height': ?instance.height,
+      'AudioChannels': ?instance.audioChannels,
+      'HardwareAccelerationType':
+          ?_$HardwareAccelerationTypeEnumMap[instance.hardwareAccelerationType],
+      'TranscodeReasons': ?instance.transcodeReasons
+          ?.map((e) => _$TranscodeReasonEnumMap[e]!)
+          .toList(),
+    };
 
 const _$HardwareAccelerationTypeEnumMap = {
   HardwareAccelerationType.none: 'none',
@@ -297,57 +293,33 @@ const _$HardwareAccelerationTypeEnumMap = {
   HardwareAccelerationType.rkmpp: 'rkmpp',
 };
 
-const _$TranscodingInfoTranscodeReasonsEnumEnumMap = {
-  TranscodingInfoTranscodeReasonsEnum.containerNotSupported:
-      'ContainerNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.videoCodecNotSupported:
-      'VideoCodecNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.audioCodecNotSupported:
-      'AudioCodecNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.subtitleCodecNotSupported:
-      'SubtitleCodecNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.audioIsExternal: 'AudioIsExternal',
-  TranscodingInfoTranscodeReasonsEnum.secondaryAudioNotSupported:
-      'SecondaryAudioNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.videoProfileNotSupported:
-      'VideoProfileNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.videoLevelNotSupported:
-      'VideoLevelNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.videoResolutionNotSupported:
-      'VideoResolutionNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.videoBitDepthNotSupported:
-      'VideoBitDepthNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.videoFramerateNotSupported:
-      'VideoFramerateNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.refFramesNotSupported:
-      'RefFramesNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.anamorphicVideoNotSupported:
-      'AnamorphicVideoNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.interlacedVideoNotSupported:
-      'InterlacedVideoNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.audioChannelsNotSupported:
-      'AudioChannelsNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.audioProfileNotSupported:
-      'AudioProfileNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.audioSampleRateNotSupported:
-      'AudioSampleRateNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.audioBitDepthNotSupported:
-      'AudioBitDepthNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.containerBitrateExceedsLimit:
-      'ContainerBitrateExceedsLimit',
-  TranscodingInfoTranscodeReasonsEnum.videoBitrateNotSupported:
-      'VideoBitrateNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.audioBitrateNotSupported:
-      'AudioBitrateNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.unknownVideoStreamInfo:
-      'UnknownVideoStreamInfo',
-  TranscodingInfoTranscodeReasonsEnum.unknownAudioStreamInfo:
-      'UnknownAudioStreamInfo',
-  TranscodingInfoTranscodeReasonsEnum.directPlayError: 'DirectPlayError',
-  TranscodingInfoTranscodeReasonsEnum.videoRangeTypeNotSupported:
-      'VideoRangeTypeNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.videoCodecTagNotSupported:
-      'VideoCodecTagNotSupported',
-  TranscodingInfoTranscodeReasonsEnum.streamCountExceedsLimit:
-      'StreamCountExceedsLimit',
+const _$TranscodeReasonEnumMap = {
+  TranscodeReason.containerNotSupported: 'ContainerNotSupported',
+  TranscodeReason.videoCodecNotSupported: 'VideoCodecNotSupported',
+  TranscodeReason.audioCodecNotSupported: 'AudioCodecNotSupported',
+  TranscodeReason.subtitleCodecNotSupported: 'SubtitleCodecNotSupported',
+  TranscodeReason.audioIsExternal: 'AudioIsExternal',
+  TranscodeReason.secondaryAudioNotSupported: 'SecondaryAudioNotSupported',
+  TranscodeReason.videoProfileNotSupported: 'VideoProfileNotSupported',
+  TranscodeReason.videoLevelNotSupported: 'VideoLevelNotSupported',
+  TranscodeReason.videoResolutionNotSupported: 'VideoResolutionNotSupported',
+  TranscodeReason.videoBitDepthNotSupported: 'VideoBitDepthNotSupported',
+  TranscodeReason.videoFramerateNotSupported: 'VideoFramerateNotSupported',
+  TranscodeReason.refFramesNotSupported: 'RefFramesNotSupported',
+  TranscodeReason.anamorphicVideoNotSupported: 'AnamorphicVideoNotSupported',
+  TranscodeReason.interlacedVideoNotSupported: 'InterlacedVideoNotSupported',
+  TranscodeReason.audioChannelsNotSupported: 'AudioChannelsNotSupported',
+  TranscodeReason.audioProfileNotSupported: 'AudioProfileNotSupported',
+  TranscodeReason.audioSampleRateNotSupported: 'AudioSampleRateNotSupported',
+  TranscodeReason.audioBitDepthNotSupported: 'AudioBitDepthNotSupported',
+  TranscodeReason.containerBitrateExceedsLimit: 'ContainerBitrateExceedsLimit',
+  TranscodeReason.videoBitrateNotSupported: 'VideoBitrateNotSupported',
+  TranscodeReason.audioBitrateNotSupported: 'AudioBitrateNotSupported',
+  TranscodeReason.unknownVideoStreamInfo: 'UnknownVideoStreamInfo',
+  TranscodeReason.unknownAudioStreamInfo: 'UnknownAudioStreamInfo',
+  TranscodeReason.directPlayError: 'DirectPlayError',
+  TranscodeReason.videoRangeTypeNotSupported: 'VideoRangeTypeNotSupported',
+  TranscodeReason.videoCodecTagNotSupported: 'VideoCodecTagNotSupported',
+  TranscodeReason.streamCountExceedsLimit: 'StreamCountExceedsLimit',
+  TranscodeReason.videoRotationNotSupported: 'VideoRotationNotSupported',
 };

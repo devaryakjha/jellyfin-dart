@@ -193,4 +193,5 @@ const _$PersonKindEnumMap = {
   PersonKind.coverArtist: 'CoverArtist',
   PersonKind.editor: 'Editor',
   PersonKind.translator: 'Translator',
+  PersonKind.narrator: 'Narrator',
 };

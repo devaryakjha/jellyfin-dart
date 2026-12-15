@@ -3,17 +3,24 @@
 [![pub package](https://img.shields.io/pub/v/jellyfin_dart.svg)](https://pub.dev/packages/jellyfin_dart)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A type-safe, auto-generated Dart client for the Jellyfin Media Server API. This package provides comprehensive coverage of the Jellyfin API v10.11.0 with full type safety and Dart/Flutter compatibility.
+A typed Jellyfin client for Dart and Flutter. Use the same client for server discovery, login, library browsing, playback and administration. It uses Dio and ships generated serializers, so consuming apps can skip code generation.
 
-## Features
+## App size
 
-✨ **Complete API Coverage** - All 60+ Jellyfin API endpoints included
-🔒 **Type-Safe** - Full type safety with generated models and enums
-🎯 **Modern Dart** - Built for Dart 3.9.0+ with null safety
-📱 **Flutter Compatible** - Works seamlessly in Flutter applications
-🔄 **Auto-Generated** - Generated from official Jellyfin OpenAPI specification
-🚀 **Dio-Powered** - Uses Dio for efficient HTTP networking
-🔐 **MediaBrowser Auth** - Native Jellyfin authentication with DeviceId, Version, and Token
+Import `package:jellyfin_dart/jellyfin_dart.dart` as usual. Each endpoint calls its own decoder, so release builds can remove unrelated model decoders.
+
+A small client calling only `getPublicSystemInfo()` compiled to **1,951,488 bytes**, down from **5,194,952 bytes** in the previous checkout (62% smaller). These are whole Linux x64 AOT snapshots built with Dart 3.14.4 and the same dependencies. Flutter download size depends on the platform, shared dependencies and endpoints you use.
+
+To reproduce, use the same [probe](https://github.com/devaryakjha/jellyfin-dart/blob/main/tool/size_probe.dart) in both checkouts after `dart pub get` and run
+
+```sh
+dart compile aot-snapshot tool/size_probe.dart -o /tmp/client.aot
+wc -c /tmp/client.aot
+```
+
+## Server compatibility
+
+The client retains the 10.11.0 endpoint groups and incorporates selected updates from the 12.4.0 schema. Check server support before using `getItemCollections`. When upgrading from 0.1.x, see the [migration notes](CHANGELOG.md) for the change to `TranscodingInfo.transcodeReasons`.
 
 ## Installation
 
@@ -21,7 +28,7 @@ Add this to your package's `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  jellyfin_dart: ^0.1.0
+  jellyfin_dart: ^0.2.0
 ```
 
 Then run:
@@ -130,8 +137,19 @@ final itemsApi = client.getItemsApi();
 final items = await itemsApi.getItems(
   userId: 'user-id',
   limit: 20,
-  sortBy: ['DateCreated'],
+  sortBy: [ItemSortBy.dateCreated],
 );
+```
+
+#### Find collections containing an item
+
+```dart
+final response = await client.getLibraryApi().getItemCollections(
+  itemId: 'item-id',
+  userId: 'user-id',
+  limit: 20,
+);
+final collections = response.data?.items;
 ```
 
 #### Get Activity Logs
@@ -146,7 +164,7 @@ final logs = await activityLogApi.getLogEntries(
 #### Search Content
 ```dart
 final searchApi = client.getSearchApi();
-final results = await searchApi.get(
+final results = await searchApi.getSearchHints(
   searchTerm: 'movie name',
   userId: 'user-id',
 );
@@ -158,13 +176,13 @@ You can provide your own configured Dio instance:
 
 ```dart
 final customDio = Dio(BaseOptions(
+  baseUrl: 'https://your-jellyfin-server.com',
   connectTimeout: Duration(seconds: 10),
   receiveTimeout: Duration(seconds: 30),
 ));
 
 final client = JellyfinDart(
   dio: customDio,
-  basePathOverride: 'https://your-jellyfin-server.com',
 );
 ```
 
@@ -176,7 +194,7 @@ Add your own interceptors for logging, error handling, etc:
 final client = JellyfinDart(
   basePathOverride: 'https://your-jellyfin-server.com',
   interceptors: [
-    LogInterceptor(responseBody: true),
+    LogInterceptor(requestHeader: false),
     // Your custom interceptors
   ],
 );
@@ -201,16 +219,16 @@ The client provides access to all Jellyfin APIs through factory methods:
 | VideosApi | `getVideosApi()` | Video streaming |
 | ... | ... | 60+ total APIs |
 
-See the [API documentation](doc/) for complete endpoint coverage.
+See the [API documentation](https://pub.dev/documentation/jellyfin_dart/latest/) for complete endpoint coverage.
 
 ## Requirements
 
 - Dart SDK: `>=3.9.0 <4.0.0`
 - Dependencies:
-  - `dio: ^5.7.0` - HTTP client
+  - `dio: ^5.9.0` - HTTP client
   - `json_annotation: ^4.9.0` - JSON serialization
   - `equatable: ^2.0.7` - Value equality
-  - `copy_with_extension: ^7.1.0` - Copyable objects
+  - `copy_with_extension: ^10.0.1` - Copyable objects
 
 ## Error Handling
 
@@ -219,7 +237,7 @@ All API calls can throw `DioException`. Handle them appropriately:
 ```dart
 try {
   final users = await userApi.getUsers();
-  print('Success: ${users?.length} users');
+  print('Success: ${users.data?.length} users');
 } on DioException catch (e) {
   if (e.response != null) {
     print('Server error: ${e.response?.statusCode}');
@@ -235,11 +253,11 @@ try {
 This package is auto-generated from the [official Jellyfin OpenAPI specification](https://api.jellyfin.org/openapi/jellyfin-openapi-stable.json) using [OpenAPI Generator](https://openapi-generator.tech/).
 
 **Generator details:**
-- API Version: 10.11.0
+- Base API version: 10.11.0 with selected newer additions
 - Generator: dart-dio (v7.16.0)
 - OpenAPI Spec: Jellyfin stable
 
-If you need to regenerate the client (for contributors):
+Run `dart test checks` for the offline client tests. For a full regeneration, review the upstream schema first. The stable URL changes over time and regenerating from it can remove older endpoints. Use a disposable checkout and inspect the API diff.
 
 ```bash
 make generate
@@ -250,13 +268,12 @@ This target will:
 2. Generate Dart code
 3. Apply post-generation fixes
 4. Modify api.dart to use MediaBrowser authentication
-5. Format code
+5. Format code and replace shared deserialization with direct calls
 6. Generate JSON serialization files
 
 ## Limitations
 
 - **Auto-generated code**: While comprehensive, some edge cases in the OpenAPI spec may produce less-than-ideal code
-- **Large package size**: Complete API coverage means this is a substantial package
 - **Breaking changes**: Jellyfin API changes may introduce breaking changes in future versions
 
 ## Contributing

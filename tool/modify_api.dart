@@ -142,11 +142,22 @@ String _replaceInterceptorInit(String content) {
     multiLine: true,
   );
 
-  const newInterceptorBlock = '''if (interceptors == null) {
+  const newInterceptorBlock =
+      '''if (!this.dio.interceptors.any((i) => i is MediaBrowserAuthInterceptor) &&
+        !(interceptors?.any((i) => i is MediaBrowserAuthInterceptor) ?? false)) {
       this.dio.interceptors.add(MediaBrowserAuthInterceptor());
+    }
+    if (interceptors != null) {
+      this.dio.interceptors.addAll(interceptors);
     }''';
-
-  content = content.replaceFirst(oldInterceptorBlock, newInterceptorBlock);
+  final initialization = RegExp(
+    '${oldInterceptorBlock.pattern}'
+    r'\s*else\s*\{\s*this\.dio\.interceptors\.addAll\(interceptors\);\s*\}',
+  );
+  if (!initialization.hasMatch(content)) {
+    throw StateError('Unexpected generated interceptor initialization');
+  }
+  content = content.replaceFirst(initialization, newInterceptorBlock);
 
   return content;
 }

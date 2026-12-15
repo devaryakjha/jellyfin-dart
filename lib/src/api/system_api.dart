@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'dart:typed_data';
@@ -74,11 +73,7 @@ class SystemApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<EndPointInfo, EndPointInfo>(
-              rawData,
-              'EndPointInfo',
-              growable: true,
-            );
+          : EndPointInfo.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -222,9 +217,7 @@ class SystemApi {
 
     try {
       final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<String, String>(rawData, 'String', growable: true);
+      _responseData = rawData == null ? null : '$rawData';
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -290,11 +283,7 @@ class SystemApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PublicSystemInfo, PublicSystemInfo>(
-              rawData,
-              'PublicSystemInfo',
-              growable: true,
-            );
+          : PublicSystemInfo.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -370,11 +359,11 @@ class SystemApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<LogFile>, LogFile>(
-              rawData,
-              'List<LogFile>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<LogFile>(
+                  (value) => LogFile.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -450,11 +439,7 @@ class SystemApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<SystemInfo, SystemInfo>(
-              rawData,
-              'SystemInfo',
-              growable: true,
-            );
+          : SystemInfo.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -530,11 +515,7 @@ class SystemApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<SystemStorageDto, SystemStorageDto>(
-              rawData,
-              'SystemStorageDto',
-              growable: true,
-            );
+          : SystemStorageDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -598,9 +579,7 @@ class SystemApi {
 
     try {
       final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<String, String>(rawData, 'String', growable: true);
+      _responseData = rawData == null ? null : '$rawData';
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/branding_options_dto.dart';
@@ -57,9 +56,7 @@ class BrandingApi {
 
     try {
       final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<String, String>(rawData, 'String', growable: true);
+      _responseData = rawData == null ? null : '$rawData';
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -123,9 +120,7 @@ class BrandingApi {
 
     try {
       final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<String, String>(rawData, 'String', growable: true);
+      _responseData = rawData == null ? null : '$rawData';
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -191,11 +186,7 @@ class BrandingApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<BrandingOptionsDto, BrandingOptionsDto>(
-              rawData,
-              'BrandingOptionsDto',
-              growable: true,
-            );
+          : BrandingOptionsDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

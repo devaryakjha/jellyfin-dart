@@ -55,7 +55,9 @@ enum ProfileConditionValue {
   @JsonValue(r'VideoRangeType')
   videoRangeType(r'VideoRangeType'),
   @JsonValue(r'NumStreams')
-  numStreams(r'NumStreams');
+  numStreams(r'NumStreams'),
+  @JsonValue(r'VideoRotation')
+  videoRotation(r'VideoRotation');
 
   const ProfileConditionValue(this.value);
 

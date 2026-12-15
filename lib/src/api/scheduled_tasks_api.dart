@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/task_info.dart';
@@ -77,11 +76,7 @@ class ScheduledTasksApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<TaskInfo, TaskInfo>(
-              rawData,
-              'TaskInfo',
-              growable: true,
-            );
+          : TaskInfo.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -167,11 +162,11 @@ class ScheduledTasksApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<TaskInfo>, TaskInfo>(
-              rawData,
-              'List<TaskInfo>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<TaskInfo>(
+                  (value) => TaskInfo.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/buffer_request_dto.dart';
@@ -169,11 +168,7 @@ class SyncPlayApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<GroupInfoDto, GroupInfoDto>(
-              rawData,
-              'GroupInfoDto',
-              growable: true,
-            );
+          : GroupInfoDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -256,11 +251,7 @@ class SyncPlayApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<GroupInfoDto, GroupInfoDto>(
-              rawData,
-              'GroupInfoDto',
-              growable: true,
-            );
+          : GroupInfoDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -336,11 +327,12 @@ class SyncPlayApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<GroupInfoDto>, GroupInfoDto>(
-              rawData,
-              'List<GroupInfoDto>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<GroupInfoDto>(
+                  (value) =>
+                      GroupInfoDto.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

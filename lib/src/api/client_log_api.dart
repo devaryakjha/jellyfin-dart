@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/client_log_document_response_dto.dart';
@@ -86,10 +85,9 @@ class ClientLogApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              ClientLogDocumentResponseDto,
-              ClientLogDocumentResponseDto
-            >(rawData, 'ClientLogDocumentResponseDto', growable: true);
+          : ClientLogDocumentResponseDto.fromJson(
+              rawData as Map<String, dynamic>,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/play_method.dart';
@@ -91,11 +90,7 @@ class PlaystateApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<UserItemDataDto, UserItemDataDto>(
-              rawData,
-              'UserItemDataDto',
-              growable: true,
-            );
+          : UserItemDataDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -185,11 +180,7 @@ class PlaystateApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<UserItemDataDto, UserItemDataDto>(
-              rawData,
-              'UserItemDataDto',
-              growable: true,
-            );
+          : UserItemDataDto.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,

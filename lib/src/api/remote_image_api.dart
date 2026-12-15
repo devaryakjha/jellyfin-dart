@@ -6,7 +6,6 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
-import 'package:jellyfin_dart/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:jellyfin_dart/src/model/image_provider_info.dart';
@@ -145,11 +144,12 @@ class RemoteImageApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<ImageProviderInfo>, ImageProviderInfo>(
-              rawData,
-              'List<ImageProviderInfo>',
-              growable: true,
-            );
+          : (rawData as List<dynamic>)
+                .map<ImageProviderInfo>(
+                  (value) =>
+                      ImageProviderInfo.fromJson(value as Map<String, dynamic>),
+                )
+                .toList();
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -252,11 +252,7 @@ class RemoteImageApi {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<RemoteImageResult, RemoteImageResult>(
-              rawData,
-              'RemoteImageResult',
-              growable: true,
-            );
+          : RemoteImageResult.fromJson(rawData as Map<String, dynamic>);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
