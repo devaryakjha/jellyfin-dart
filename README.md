@@ -11,7 +11,7 @@ Import `package:jellyfin_dart/jellyfin_dart.dart` as usual. Each endpoint calls 
 
 A small client calling only `getPublicSystemInfo()` compiled to **1,951,488 bytes**, down from **5,194,952 bytes** in the previous checkout (62% smaller). These are whole Linux x64 AOT snapshots built with Dart 3.14.4 and the same dependencies. Flutter download size depends on the platform, shared dependencies and endpoints you use.
 
-To reproduce, use the same [probe](https://github.com/devaryakjha/jellyfin-dart/blob/main/tool/size_probe.dart) in both checkouts after `dart pub get` and run
+To reproduce, use the same [probe](https://github.com/devaryakjha/jellyfin-dart/blob/master/tool/size_probe.dart) in both checkouts after `dart pub get` and run
 
 ```sh
 dart compile aot-snapshot tool/size_probe.dart -o /tmp/client.aot
