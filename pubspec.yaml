@@ -1,5 +1,5 @@
 name: jellyfin_dart
-version: 0.2.0
+version: 0.2.1
 description: Typed Jellyfin Media Server client for Dart and Flutter with Dio, MediaBrowser authentication and tree-shakable response decoding.
 homepage: https://github.com/devaryakjha/jellyfin-dart
 repository: https://github.com/devaryakjha/jellyfin-dart

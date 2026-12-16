@@ -28,7 +28,7 @@ Add this to your package's `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  jellyfin_dart: ^0.2.0
+  jellyfin_dart: ^0.2.1
 ```
 
 Then run:
