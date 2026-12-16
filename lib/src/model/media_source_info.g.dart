@@ -102,7 +102,8 @@ abstract class _$MediaSourceInfoCWProxy {
   MediaSourceInfo hasSegments(bool? hasSegments);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MediaSourceInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MediaSourceInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -334,14 +335,15 @@ class _$MediaSourceInfoCWProxyImpl implements _$MediaSourceInfoCWProxy {
   MediaSourceInfo hasSegments(bool? hasSegments) =>
       call(hasSegments: hasSegments);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MediaSourceInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MediaSourceInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// MediaSourceInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   MediaSourceInfo call({
     Object? protocol = const $CopyWithPlaceholder(),
     Object? id = const $CopyWithPlaceholder(),

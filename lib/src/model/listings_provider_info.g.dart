@@ -44,7 +44,8 @@ abstract class _$ListingsProviderInfoCWProxy {
   ListingsProviderInfo userAgent(String? userAgent);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ListingsProviderInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ListingsProviderInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -145,14 +146,15 @@ class _$ListingsProviderInfoCWProxyImpl
   ListingsProviderInfo userAgent(String? userAgent) =>
       call(userAgent: userAgent);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ListingsProviderInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ListingsProviderInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// ListingsProviderInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   ListingsProviderInfo call({
     Object? id = const $CopyWithPlaceholder(),
     Object? type = const $CopyWithPlaceholder(),

@@ -14,7 +14,8 @@ abstract class _$GeneralCommandCWProxy {
   GeneralCommand arguments(Map<String, String>? arguments);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `GeneralCommand(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `GeneralCommand(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -45,14 +46,15 @@ class _$GeneralCommandCWProxyImpl implements _$GeneralCommandCWProxy {
   GeneralCommand arguments(Map<String, String>? arguments) =>
       call(arguments: arguments);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `GeneralCommand(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `GeneralCommand(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// GeneralCommand(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   GeneralCommand call({
     Object? name = const $CopyWithPlaceholder(),
     Object? controllingUserId = const $CopyWithPlaceholder(),

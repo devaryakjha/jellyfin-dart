@@ -12,7 +12,8 @@ abstract class _$LibraryOptionInfoDtoCWProxy {
   LibraryOptionInfoDto defaultEnabled(bool? defaultEnabled);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LibraryOptionInfoDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LibraryOptionInfoDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -36,14 +37,15 @@ class _$LibraryOptionInfoDtoCWProxyImpl
   LibraryOptionInfoDto defaultEnabled(bool? defaultEnabled) =>
       call(defaultEnabled: defaultEnabled);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LibraryOptionInfoDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LibraryOptionInfoDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// LibraryOptionInfoDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   LibraryOptionInfoDto call({
     Object? name = const $CopyWithPlaceholder(),
     Object? defaultEnabled = const $CopyWithPlaceholder(),
@@ -75,18 +77,13 @@ extension $LibraryOptionInfoDtoCopyWith on LibraryOptionInfoDto {
 
 LibraryOptionInfoDto _$LibraryOptionInfoDtoFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'LibraryOptionInfoDto',
-  json,
-  ($checkedConvert) {
-    final val = LibraryOptionInfoDto(
-      name: $checkedConvert('Name', (v) => v as String?),
-      defaultEnabled: $checkedConvert('DefaultEnabled', (v) => v as bool?),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'name': 'Name', 'defaultEnabled': 'DefaultEnabled'},
-);
+) => $checkedCreate('LibraryOptionInfoDto', json, ($checkedConvert) {
+  final val = LibraryOptionInfoDto(
+    name: $checkedConvert('Name', (v) => v as String?),
+    defaultEnabled: $checkedConvert('DefaultEnabled', (v) => v as bool?),
+  );
+  return val;
+}, fieldKeyMap: const {'name': 'Name', 'defaultEnabled': 'DefaultEnabled'});
 
 Map<String, dynamic> _$LibraryOptionInfoDtoToJson(
   LibraryOptionInfoDto instance,

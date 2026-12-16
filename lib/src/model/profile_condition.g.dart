@@ -16,7 +16,8 @@ abstract class _$ProfileConditionCWProxy {
   ProfileCondition isRequired(bool? isRequired);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ProfileCondition(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ProfileCondition(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -51,14 +52,15 @@ class _$ProfileConditionCWProxyImpl implements _$ProfileConditionCWProxy {
   @override
   ProfileCondition isRequired(bool? isRequired) => call(isRequired: isRequired);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ProfileCondition(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ProfileCondition(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// ProfileCondition(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   ProfileCondition call({
     Object? condition = const $CopyWithPlaceholder(),
     Object? property = const $CopyWithPlaceholder(),

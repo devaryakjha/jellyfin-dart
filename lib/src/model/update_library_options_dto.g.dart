@@ -12,7 +12,8 @@ abstract class _$UpdateLibraryOptionsDtoCWProxy {
   UpdateLibraryOptionsDto libraryOptions(LibraryOptions? libraryOptions);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UpdateLibraryOptionsDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UpdateLibraryOptionsDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -36,14 +37,15 @@ class _$UpdateLibraryOptionsDtoCWProxyImpl
   UpdateLibraryOptionsDto libraryOptions(LibraryOptions? libraryOptions) =>
       call(libraryOptions: libraryOptions);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UpdateLibraryOptionsDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UpdateLibraryOptionsDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// UpdateLibraryOptionsDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   UpdateLibraryOptionsDto call({
     Object? id = const $CopyWithPlaceholder(),
     Object? libraryOptions = const $CopyWithPlaceholder(),
@@ -75,23 +77,17 @@ extension $UpdateLibraryOptionsDtoCopyWith on UpdateLibraryOptionsDto {
 
 UpdateLibraryOptionsDto _$UpdateLibraryOptionsDtoFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'UpdateLibraryOptionsDto',
-  json,
-  ($checkedConvert) {
-    final val = UpdateLibraryOptionsDto(
-      id: $checkedConvert('Id', (v) => v as String?),
-      libraryOptions: $checkedConvert(
-        'LibraryOptions',
-        (v) => v == null
-            ? null
-            : LibraryOptions.fromJson(v as Map<String, dynamic>),
-      ),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'id': 'Id', 'libraryOptions': 'LibraryOptions'},
-);
+) => $checkedCreate('UpdateLibraryOptionsDto', json, ($checkedConvert) {
+  final val = UpdateLibraryOptionsDto(
+    id: $checkedConvert('Id', (v) => v as String?),
+    libraryOptions: $checkedConvert(
+      'LibraryOptions',
+      (v) =>
+          v == null ? null : LibraryOptions.fromJson(v as Map<String, dynamic>),
+    ),
+  );
+  return val;
+}, fieldKeyMap: const {'id': 'Id', 'libraryOptions': 'LibraryOptions'});
 
 Map<String, dynamic> _$UpdateLibraryOptionsDtoToJson(
   UpdateLibraryOptionsDto instance,

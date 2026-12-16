@@ -16,7 +16,8 @@ abstract class _$FontFileCWProxy {
   FontFile dateModified(DateTime? dateModified);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `FontFile(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `FontFile(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -50,14 +51,15 @@ class _$FontFileCWProxyImpl implements _$FontFileCWProxy {
   FontFile dateModified(DateTime? dateModified) =>
       call(dateModified: dateModified);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `FontFile(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `FontFile(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// FontFile(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   FontFile call({
     Object? name = const $CopyWithPlaceholder(),
     Object? size = const $CopyWithPlaceholder(),

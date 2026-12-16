@@ -14,7 +14,8 @@ abstract class _$RemoteImageResultCWProxy {
   RemoteImageResult providers(List<String>? providers);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `RemoteImageResult(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RemoteImageResult(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -46,14 +47,15 @@ class _$RemoteImageResultCWProxyImpl implements _$RemoteImageResultCWProxy {
   RemoteImageResult providers(List<String>? providers) =>
       call(providers: providers);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `RemoteImageResult(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RemoteImageResult(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// RemoteImageResult(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   RemoteImageResult call({
     Object? images = const $CopyWithPlaceholder(),
     Object? totalRecordCount = const $CopyWithPlaceholder(),

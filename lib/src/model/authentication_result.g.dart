@@ -16,7 +16,8 @@ abstract class _$AuthenticationResultCWProxy {
   AuthenticationResult serverId(String? serverId);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `AuthenticationResult(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AuthenticationResult(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -52,14 +53,15 @@ class _$AuthenticationResultCWProxyImpl
   @override
   AuthenticationResult serverId(String? serverId) => call(serverId: serverId);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `AuthenticationResult(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AuthenticationResult(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// AuthenticationResult(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   AuthenticationResult call({
     Object? user = const $CopyWithPlaceholder(),
     Object? sessionInfo = const $CopyWithPlaceholder(),

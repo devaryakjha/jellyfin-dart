@@ -20,7 +20,8 @@ abstract class _$XbmcMetadataOptionsCWProxy {
   );
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `XbmcMetadataOptions(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `XbmcMetadataOptions(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -62,14 +63,15 @@ class _$XbmcMetadataOptionsCWProxyImpl implements _$XbmcMetadataOptionsCWProxy {
     bool? enableExtraThumbsDuplication,
   ) => call(enableExtraThumbsDuplication: enableExtraThumbsDuplication);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `XbmcMetadataOptions(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `XbmcMetadataOptions(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// XbmcMetadataOptions(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   XbmcMetadataOptions call({
     Object? userId = const $CopyWithPlaceholder(),
     Object? releaseDateFormat = const $CopyWithPlaceholder(),

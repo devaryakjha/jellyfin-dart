@@ -10,7 +10,8 @@ abstract class _$ForgotPasswordDtoCWProxy {
   ForgotPasswordDto enteredUsername(String enteredUsername);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ForgotPasswordDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ForgotPasswordDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -30,14 +31,15 @@ class _$ForgotPasswordDtoCWProxyImpl implements _$ForgotPasswordDtoCWProxy {
   ForgotPasswordDto enteredUsername(String enteredUsername) =>
       call(enteredUsername: enteredUsername);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ForgotPasswordDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ForgotPasswordDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// ForgotPasswordDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   ForgotPasswordDto call({
     Object? enteredUsername = const $CopyWithPlaceholder(),
   }) {
@@ -65,21 +67,13 @@ extension $ForgotPasswordDtoCopyWith on ForgotPasswordDto {
 // **************************************************************************
 
 ForgotPasswordDto _$ForgotPasswordDtoFromJson(Map<String, dynamic> json) =>
-    $checkedCreate(
-      'ForgotPasswordDto',
-      json,
-      ($checkedConvert) {
-        $checkKeys(json, requiredKeys: const ['EnteredUsername']);
-        final val = ForgotPasswordDto(
-          enteredUsername: $checkedConvert(
-            'EnteredUsername',
-            (v) => v as String,
-          ),
-        );
-        return val;
-      },
-      fieldKeyMap: const {'enteredUsername': 'EnteredUsername'},
-    );
+    $checkedCreate('ForgotPasswordDto', json, ($checkedConvert) {
+      $checkKeys(json, requiredKeys: const ['EnteredUsername']);
+      final val = ForgotPasswordDto(
+        enteredUsername: $checkedConvert('EnteredUsername', (v) => v as String),
+      );
+      return val;
+    }, fieldKeyMap: const {'enteredUsername': 'EnteredUsername'});
 
 Map<String, dynamic> _$ForgotPasswordDtoToJson(ForgotPasswordDto instance) =>
     <String, dynamic>{'EnteredUsername': instance.enteredUsername};

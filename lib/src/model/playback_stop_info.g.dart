@@ -30,7 +30,8 @@ abstract class _$PlaybackStopInfoCWProxy {
   PlaybackStopInfo nowPlayingQueue(List<QueueItem>? nowPlayingQueue);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlaybackStopInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaybackStopInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -98,14 +99,15 @@ class _$PlaybackStopInfoCWProxyImpl implements _$PlaybackStopInfoCWProxy {
   PlaybackStopInfo nowPlayingQueue(List<QueueItem>? nowPlayingQueue) =>
       call(nowPlayingQueue: nowPlayingQueue);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlaybackStopInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaybackStopInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// PlaybackStopInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   PlaybackStopInfo call({
     Object? item = const $CopyWithPlaceholder(),
     Object? itemId = const $CopyWithPlaceholder(),

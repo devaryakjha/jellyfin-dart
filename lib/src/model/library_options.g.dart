@@ -127,7 +127,8 @@ abstract class _$LibraryOptionsCWProxy {
   LibraryOptions typeOptions(List<TypeOptions>? typeOptions);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LibraryOptions(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LibraryOptions(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -383,14 +384,15 @@ class _$LibraryOptionsCWProxyImpl implements _$LibraryOptionsCWProxy {
   LibraryOptions typeOptions(List<TypeOptions>? typeOptions) =>
       call(typeOptions: typeOptions);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LibraryOptions(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LibraryOptions(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// LibraryOptions(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   LibraryOptions call({
     Object? enabled = const $CopyWithPlaceholder(),
     Object? enablePhotos = const $CopyWithPlaceholder(),

@@ -22,7 +22,8 @@ abstract class _$IPluginCWProxy {
   IPlugin dataFolderPath(String? dataFolderPath);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `IPlugin(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `IPlugin(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -69,14 +70,15 @@ class _$IPluginCWProxyImpl implements _$IPluginCWProxy {
   IPlugin dataFolderPath(String? dataFolderPath) =>
       call(dataFolderPath: dataFolderPath);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `IPlugin(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `IPlugin(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// IPlugin(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   IPlugin call({
     Object? name = const $CopyWithPlaceholder(),
     Object? description = const $CopyWithPlaceholder(),

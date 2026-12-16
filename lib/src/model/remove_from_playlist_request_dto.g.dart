@@ -14,7 +14,8 @@ abstract class _$RemoveFromPlaylistRequestDtoCWProxy {
   RemoveFromPlaylistRequestDto clearPlayingItem(bool? clearPlayingItem);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `RemoveFromPlaylistRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RemoveFromPlaylistRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -47,14 +48,15 @@ class _$RemoveFromPlaylistRequestDtoCWProxyImpl
   RemoveFromPlaylistRequestDto clearPlayingItem(bool? clearPlayingItem) =>
       call(clearPlayingItem: clearPlayingItem);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `RemoveFromPlaylistRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RemoveFromPlaylistRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// RemoveFromPlaylistRequestDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   RemoveFromPlaylistRequestDto call({
     Object? playlistItemIds = const $CopyWithPlaceholder(),
     Object? clearPlaylist = const $CopyWithPlaceholder(),

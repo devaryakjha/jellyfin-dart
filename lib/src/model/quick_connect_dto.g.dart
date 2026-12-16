@@ -10,7 +10,8 @@ abstract class _$QuickConnectDtoCWProxy {
   QuickConnectDto secret(String secret);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `QuickConnectDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `QuickConnectDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -29,14 +30,15 @@ class _$QuickConnectDtoCWProxyImpl implements _$QuickConnectDtoCWProxy {
   @override
   QuickConnectDto secret(String secret) => call(secret: secret);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `QuickConnectDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `QuickConnectDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// QuickConnectDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   QuickConnectDto call({Object? secret = const $CopyWithPlaceholder()}) {
     return QuickConnectDto(
       secret: secret == const $CopyWithPlaceholder() || secret == null

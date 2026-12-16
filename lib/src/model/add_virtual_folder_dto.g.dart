@@ -10,7 +10,8 @@ abstract class _$AddVirtualFolderDtoCWProxy {
   AddVirtualFolderDto libraryOptions(LibraryOptions? libraryOptions);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `AddVirtualFolderDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AddVirtualFolderDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -30,14 +31,15 @@ class _$AddVirtualFolderDtoCWProxyImpl implements _$AddVirtualFolderDtoCWProxy {
   AddVirtualFolderDto libraryOptions(LibraryOptions? libraryOptions) =>
       call(libraryOptions: libraryOptions);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `AddVirtualFolderDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AddVirtualFolderDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// AddVirtualFolderDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   AddVirtualFolderDto call({
     Object? libraryOptions = const $CopyWithPlaceholder(),
   }) {
@@ -63,22 +65,17 @@ extension $AddVirtualFolderDtoCopyWith on AddVirtualFolderDto {
 // **************************************************************************
 
 AddVirtualFolderDto _$AddVirtualFolderDtoFromJson(Map<String, dynamic> json) =>
-    $checkedCreate(
-      'AddVirtualFolderDto',
-      json,
-      ($checkedConvert) {
-        final val = AddVirtualFolderDto(
-          libraryOptions: $checkedConvert(
-            'LibraryOptions',
-            (v) => v == null
-                ? null
-                : LibraryOptions.fromJson(v as Map<String, dynamic>),
-          ),
-        );
-        return val;
-      },
-      fieldKeyMap: const {'libraryOptions': 'LibraryOptions'},
-    );
+    $checkedCreate('AddVirtualFolderDto', json, ($checkedConvert) {
+      final val = AddVirtualFolderDto(
+        libraryOptions: $checkedConvert(
+          'LibraryOptions',
+          (v) => v == null
+              ? null
+              : LibraryOptions.fromJson(v as Map<String, dynamic>),
+        ),
+      );
+      return val;
+    }, fieldKeyMap: const {'libraryOptions': 'LibraryOptions'});
 
 Map<String, dynamic> _$AddVirtualFolderDtoToJson(
   AddVirtualFolderDto instance,

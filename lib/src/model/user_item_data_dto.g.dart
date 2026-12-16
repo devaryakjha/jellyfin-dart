@@ -30,7 +30,8 @@ abstract class _$UserItemDataDtoCWProxy {
   UserItemDataDto itemId(String? itemId);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UserItemDataDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UserItemDataDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -95,14 +96,15 @@ class _$UserItemDataDtoCWProxyImpl implements _$UserItemDataDtoCWProxy {
   @override
   UserItemDataDto itemId(String? itemId) => call(itemId: itemId);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UserItemDataDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UserItemDataDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// UserItemDataDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   UserItemDataDto call({
     Object? rating = const $CopyWithPlaceholder(),
     Object? playedPercentage = const $CopyWithPlaceholder(),

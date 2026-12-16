@@ -42,7 +42,8 @@ abstract class _$TunerHostInfoCWProxy {
   TunerHostInfo readAtNativeFramerate(bool? readAtNativeFramerate);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `TunerHostInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TunerHostInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -132,14 +133,15 @@ class _$TunerHostInfoCWProxyImpl implements _$TunerHostInfoCWProxy {
   TunerHostInfo readAtNativeFramerate(bool? readAtNativeFramerate) =>
       call(readAtNativeFramerate: readAtNativeFramerate);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `TunerHostInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TunerHostInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// TunerHostInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   TunerHostInfo call({
     Object? id = const $CopyWithPlaceholder(),
     Object? url = const $CopyWithPlaceholder(),

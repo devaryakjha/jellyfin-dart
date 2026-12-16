@@ -10,7 +10,8 @@ abstract class _$PlaylistCreationResultCWProxy {
   PlaylistCreationResult id(String? id);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlaylistCreationResult(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaylistCreationResult(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -30,14 +31,15 @@ class _$PlaylistCreationResultCWProxyImpl
   @override
   PlaylistCreationResult id(String? id) => call(id: id);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlaylistCreationResult(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaylistCreationResult(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// PlaylistCreationResult(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   PlaylistCreationResult call({Object? id = const $CopyWithPlaceholder()}) {
     return PlaylistCreationResult(
       id: id == const $CopyWithPlaceholder()

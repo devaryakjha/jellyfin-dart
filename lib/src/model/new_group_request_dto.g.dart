@@ -10,7 +10,8 @@ abstract class _$NewGroupRequestDtoCWProxy {
   NewGroupRequestDto groupName(String? groupName);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `NewGroupRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NewGroupRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -29,14 +30,15 @@ class _$NewGroupRequestDtoCWProxyImpl implements _$NewGroupRequestDtoCWProxy {
   @override
   NewGroupRequestDto groupName(String? groupName) => call(groupName: groupName);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `NewGroupRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NewGroupRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// NewGroupRequestDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   NewGroupRequestDto call({Object? groupName = const $CopyWithPlaceholder()}) {
     return NewGroupRequestDto(
       groupName: groupName == const $CopyWithPlaceholder()

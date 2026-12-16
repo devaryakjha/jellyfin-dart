@@ -12,7 +12,8 @@ abstract class _$ScheduledTasksInfoStartMessageCWProxy {
   ScheduledTasksInfoStartMessage messageType(SessionMessageType? messageType);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ScheduledTasksInfoStartMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ScheduledTasksInfoStartMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -39,14 +40,15 @@ class _$ScheduledTasksInfoStartMessageCWProxyImpl
   ScheduledTasksInfoStartMessage messageType(SessionMessageType? messageType) =>
       call(messageType: messageType);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ScheduledTasksInfoStartMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ScheduledTasksInfoStartMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// ScheduledTasksInfoStartMessage(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   ScheduledTasksInfoStartMessage call({
     Object? data = const $CopyWithPlaceholder(),
     Object? messageType = const $CopyWithPlaceholder(),
@@ -79,23 +81,18 @@ extension $ScheduledTasksInfoStartMessageCopyWith
 
 ScheduledTasksInfoStartMessage _$ScheduledTasksInfoStartMessageFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'ScheduledTasksInfoStartMessage',
-  json,
-  ($checkedConvert) {
-    final val = ScheduledTasksInfoStartMessage(
-      data: $checkedConvert('Data', (v) => v as String?),
-      messageType: $checkedConvert(
-        'MessageType',
-        (v) =>
-            $enumDecodeNullable(_$SessionMessageTypeEnumMap, v) ??
-            SessionMessageType.scheduledTasksInfoStart,
-      ),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'data': 'Data', 'messageType': 'MessageType'},
-);
+) => $checkedCreate('ScheduledTasksInfoStartMessage', json, ($checkedConvert) {
+  final val = ScheduledTasksInfoStartMessage(
+    data: $checkedConvert('Data', (v) => v as String?),
+    messageType: $checkedConvert(
+      'MessageType',
+      (v) =>
+          $enumDecodeNullable(_$SessionMessageTypeEnumMap, v) ??
+          SessionMessageType.scheduledTasksInfoStart,
+    ),
+  );
+  return val;
+}, fieldKeyMap: const {'data': 'Data', 'messageType': 'MessageType'});
 
 Map<String, dynamic> _$ScheduledTasksInfoStartMessageToJson(
   ScheduledTasksInfoStartMessage instance,

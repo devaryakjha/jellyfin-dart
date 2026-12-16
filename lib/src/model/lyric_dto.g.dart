@@ -12,7 +12,8 @@ abstract class _$LyricDtoCWProxy {
   LyricDto lyrics(List<LyricLine>? lyrics);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LyricDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LyricDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -34,14 +35,15 @@ class _$LyricDtoCWProxyImpl implements _$LyricDtoCWProxy {
   @override
   LyricDto lyrics(List<LyricLine>? lyrics) => call(lyrics: lyrics);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LyricDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LyricDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// LyricDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   LyricDto call({
     Object? metadata = const $CopyWithPlaceholder(),
     Object? lyrics = const $CopyWithPlaceholder(),

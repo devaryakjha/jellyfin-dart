@@ -14,7 +14,8 @@ abstract class _$RepositoryInfoCWProxy {
   RepositoryInfo enabled(bool? enabled);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `RepositoryInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RepositoryInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -39,14 +40,15 @@ class _$RepositoryInfoCWProxyImpl implements _$RepositoryInfoCWProxy {
   @override
   RepositoryInfo enabled(bool? enabled) => call(enabled: enabled);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `RepositoryInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RepositoryInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// RepositoryInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   RepositoryInfo call({
     Object? name = const $CopyWithPlaceholder(),
     Object? url = const $CopyWithPlaceholder(),
@@ -81,19 +83,14 @@ extension $RepositoryInfoCopyWith on RepositoryInfo {
 // **************************************************************************
 
 RepositoryInfo _$RepositoryInfoFromJson(Map<String, dynamic> json) =>
-    $checkedCreate(
-      'RepositoryInfo',
-      json,
-      ($checkedConvert) {
-        final val = RepositoryInfo(
-          name: $checkedConvert('Name', (v) => v as String?),
-          url: $checkedConvert('Url', (v) => v as String?),
-          enabled: $checkedConvert('Enabled', (v) => v as bool?),
-        );
-        return val;
-      },
-      fieldKeyMap: const {'name': 'Name', 'url': 'Url', 'enabled': 'Enabled'},
-    );
+    $checkedCreate('RepositoryInfo', json, ($checkedConvert) {
+      final val = RepositoryInfo(
+        name: $checkedConvert('Name', (v) => v as String?),
+        url: $checkedConvert('Url', (v) => v as String?),
+        enabled: $checkedConvert('Enabled', (v) => v as bool?),
+      );
+      return val;
+    }, fieldKeyMap: const {'name': 'Name', 'url': 'Url', 'enabled': 'Enabled'});
 
 Map<String, dynamic> _$RepositoryInfoToJson(RepositoryInfo instance) =>
     <String, dynamic>{

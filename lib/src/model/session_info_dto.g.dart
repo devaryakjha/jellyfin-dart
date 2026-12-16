@@ -68,7 +68,8 @@ abstract class _$SessionInfoDtoCWProxy {
   SessionInfoDto supportedCommands(List<GeneralCommandType>? supportedCommands);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SessionInfoDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SessionInfoDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -223,14 +224,15 @@ class _$SessionInfoDtoCWProxyImpl implements _$SessionInfoDtoCWProxy {
     List<GeneralCommandType>? supportedCommands,
   ) => call(supportedCommands: supportedCommands);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SessionInfoDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SessionInfoDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SessionInfoDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SessionInfoDto call({
     Object? playState = const $CopyWithPlaceholder(),
     Object? additionalUsers = const $CopyWithPlaceholder(),

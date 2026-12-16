@@ -26,7 +26,8 @@ abstract class _$ClientCapabilitiesDtoCWProxy {
   ClientCapabilitiesDto iconUrl(String? iconUrl);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ClientCapabilitiesDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ClientCapabilitiesDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -81,14 +82,15 @@ class _$ClientCapabilitiesDtoCWProxyImpl
   @override
   ClientCapabilitiesDto iconUrl(String? iconUrl) => call(iconUrl: iconUrl);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ClientCapabilitiesDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ClientCapabilitiesDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// ClientCapabilitiesDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   ClientCapabilitiesDto call({
     Object? playableMediaTypes = const $CopyWithPlaceholder(),
     Object? supportedCommands = const $CopyWithPlaceholder(),

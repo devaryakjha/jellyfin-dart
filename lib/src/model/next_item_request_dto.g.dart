@@ -10,7 +10,8 @@ abstract class _$NextItemRequestDtoCWProxy {
   NextItemRequestDto playlistItemId(String? playlistItemId);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `NextItemRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NextItemRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -30,14 +31,15 @@ class _$NextItemRequestDtoCWProxyImpl implements _$NextItemRequestDtoCWProxy {
   NextItemRequestDto playlistItemId(String? playlistItemId) =>
       call(playlistItemId: playlistItemId);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `NextItemRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NextItemRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// NextItemRequestDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   NextItemRequestDto call({
     Object? playlistItemId = const $CopyWithPlaceholder(),
   }) {

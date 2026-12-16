@@ -225,10 +225,10 @@ See the [API documentation](https://pub.dev/documentation/jellyfin_dart/latest/)
 
 - Dart SDK: `>=3.9.0 <4.0.0`
 - Dependencies:
-  - `dio: ^5.9.0` - HTTP client
-  - `json_annotation: ^4.9.0` - JSON serialization
-  - `equatable: ^2.0.7` - Value equality
-  - `copy_with_extension: ^10.0.1` - Copyable objects
+  - `dio: ^5.11.1` - HTTP client
+  - `json_annotation: ^4.12.0` - JSON serialization
+  - `equatable: ^3.0.0` - Value equality
+  - `copy_with_extension: ^18.0.1` - Copyable objects
 
 ## Error Handling
 
@@ -247,6 +247,16 @@ try {
   }
 }
 ```
+
+## Releasing
+
+Use stable Dart for development and generation. CI also tests a consuming app on Dart 3.9.4.
+
+1. Set the version in `pubspec.yaml` and `openapi-config.yaml`. Rename the `## Unreleased` heading in `CHANGELOG.md` to the version, for example `## 0.2.1`.
+2. Preview the release notes with `bash tool/release_notes.sh 0.2.1 < CHANGELOG.md`.
+3. After merging, push a matching tag such as `v0.2.1` on the release commit.
+
+GitHub Actions runs the client checks, validates the version and notes, publishes to pub.dev, then creates the GitHub release from that tag's changelog. Prerelease versions use GitHub's prerelease flag. If only the GitHub release step fails, rerun the failed job.
 
 ## Code Generation
 

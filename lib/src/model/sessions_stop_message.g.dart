@@ -10,7 +10,8 @@ abstract class _$SessionsStopMessageCWProxy {
   SessionsStopMessage messageType(SessionMessageType? messageType);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SessionsStopMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SessionsStopMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -30,14 +31,15 @@ class _$SessionsStopMessageCWProxyImpl implements _$SessionsStopMessageCWProxy {
   SessionsStopMessage messageType(SessionMessageType? messageType) =>
       call(messageType: messageType);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SessionsStopMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SessionsStopMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SessionsStopMessage(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SessionsStopMessage call({
     Object? messageType = const $CopyWithPlaceholder(),
   }) {

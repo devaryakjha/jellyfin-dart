@@ -18,7 +18,8 @@ abstract class _$AccessScheduleCWProxy {
   AccessSchedule endHour(double? endHour);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `AccessSchedule(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AccessSchedule(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -56,14 +57,15 @@ class _$AccessScheduleCWProxyImpl implements _$AccessScheduleCWProxy {
   @override
   AccessSchedule endHour(double? endHour) => call(endHour: endHour);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `AccessSchedule(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AccessSchedule(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// AccessSchedule(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   AccessSchedule call({
     Object? id = const $CopyWithPlaceholder(),
     Object? userId = const $CopyWithPlaceholder(),

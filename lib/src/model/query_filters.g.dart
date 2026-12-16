@@ -12,7 +12,8 @@ abstract class _$QueryFiltersCWProxy {
   QueryFilters tags(List<String>? tags);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `QueryFilters(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `QueryFilters(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -34,14 +35,15 @@ class _$QueryFiltersCWProxyImpl implements _$QueryFiltersCWProxy {
   @override
   QueryFilters tags(List<String>? tags) => call(tags: tags);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `QueryFilters(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `QueryFilters(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// QueryFilters(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   QueryFilters call({
     Object? genres = const $CopyWithPlaceholder(),
     Object? tags = const $CopyWithPlaceholder(),

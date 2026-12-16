@@ -12,7 +12,8 @@ abstract class _$SessionsStartMessageCWProxy {
   SessionsStartMessage messageType(SessionMessageType? messageType);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SessionsStartMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SessionsStartMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -36,14 +37,15 @@ class _$SessionsStartMessageCWProxyImpl
   SessionsStartMessage messageType(SessionMessageType? messageType) =>
       call(messageType: messageType);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SessionsStartMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SessionsStartMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SessionsStartMessage(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SessionsStartMessage call({
     Object? data = const $CopyWithPlaceholder(),
     Object? messageType = const $CopyWithPlaceholder(),
@@ -75,23 +77,18 @@ extension $SessionsStartMessageCopyWith on SessionsStartMessage {
 
 SessionsStartMessage _$SessionsStartMessageFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'SessionsStartMessage',
-  json,
-  ($checkedConvert) {
-    final val = SessionsStartMessage(
-      data: $checkedConvert('Data', (v) => v as String?),
-      messageType: $checkedConvert(
-        'MessageType',
-        (v) =>
-            $enumDecodeNullable(_$SessionMessageTypeEnumMap, v) ??
-            SessionMessageType.sessionsStart,
-      ),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'data': 'Data', 'messageType': 'MessageType'},
-);
+) => $checkedCreate('SessionsStartMessage', json, ($checkedConvert) {
+  final val = SessionsStartMessage(
+    data: $checkedConvert('Data', (v) => v as String?),
+    messageType: $checkedConvert(
+      'MessageType',
+      (v) =>
+          $enumDecodeNullable(_$SessionMessageTypeEnumMap, v) ??
+          SessionMessageType.sessionsStart,
+    ),
+  );
+  return val;
+}, fieldKeyMap: const {'data': 'Data', 'messageType': 'MessageType'});
 
 Map<String, dynamic> _$SessionsStartMessageToJson(
   SessionsStartMessage instance,

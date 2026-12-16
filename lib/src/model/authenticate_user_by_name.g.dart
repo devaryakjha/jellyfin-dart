@@ -12,7 +12,8 @@ abstract class _$AuthenticateUserByNameCWProxy {
   AuthenticateUserByName pw(String? pw);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `AuthenticateUserByName(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AuthenticateUserByName(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -35,14 +36,15 @@ class _$AuthenticateUserByNameCWProxyImpl
   @override
   AuthenticateUserByName pw(String? pw) => call(pw: pw);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `AuthenticateUserByName(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AuthenticateUserByName(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// AuthenticateUserByName(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   AuthenticateUserByName call({
     Object? username = const $CopyWithPlaceholder(),
     Object? pw = const $CopyWithPlaceholder(),
@@ -74,18 +76,13 @@ extension $AuthenticateUserByNameCopyWith on AuthenticateUserByName {
 
 AuthenticateUserByName _$AuthenticateUserByNameFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'AuthenticateUserByName',
-  json,
-  ($checkedConvert) {
-    final val = AuthenticateUserByName(
-      username: $checkedConvert('Username', (v) => v as String?),
-      pw: $checkedConvert('Pw', (v) => v as String?),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'username': 'Username', 'pw': 'Pw'},
-);
+) => $checkedCreate('AuthenticateUserByName', json, ($checkedConvert) {
+  final val = AuthenticateUserByName(
+    username: $checkedConvert('Username', (v) => v as String?),
+    pw: $checkedConvert('Pw', (v) => v as String?),
+  );
+  return val;
+}, fieldKeyMap: const {'username': 'Username', 'pw': 'Pw'});
 
 Map<String, dynamic> _$AuthenticateUserByNameToJson(
   AuthenticateUserByName instance,

@@ -16,7 +16,8 @@ abstract class _$CountryInfoCWProxy {
   CountryInfo threeLetterISORegionName(String? threeLetterISORegionName);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CountryInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CountryInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -52,14 +53,15 @@ class _$CountryInfoCWProxyImpl implements _$CountryInfoCWProxy {
   CountryInfo threeLetterISORegionName(String? threeLetterISORegionName) =>
       call(threeLetterISORegionName: threeLetterISORegionName);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CountryInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CountryInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// CountryInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   CountryInfo call({
     Object? name = const $CopyWithPlaceholder(),
     Object? displayName = const $CopyWithPlaceholder(),

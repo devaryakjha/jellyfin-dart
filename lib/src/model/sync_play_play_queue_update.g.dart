@@ -14,7 +14,8 @@ abstract class _$SyncPlayPlayQueueUpdateCWProxy {
   SyncPlayPlayQueueUpdate type(GroupUpdateType? type);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SyncPlayPlayQueueUpdate(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SyncPlayPlayQueueUpdate(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -44,14 +45,15 @@ class _$SyncPlayPlayQueueUpdateCWProxyImpl
   @override
   SyncPlayPlayQueueUpdate type(GroupUpdateType? type) => call(type: type);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SyncPlayPlayQueueUpdate(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SyncPlayPlayQueueUpdate(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SyncPlayPlayQueueUpdate(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SyncPlayPlayQueueUpdate call({
     Object? groupId = const $CopyWithPlaceholder(),
     Object? data = const $CopyWithPlaceholder(),
@@ -88,29 +90,24 @@ extension $SyncPlayPlayQueueUpdateCopyWith on SyncPlayPlayQueueUpdate {
 
 SyncPlayPlayQueueUpdate _$SyncPlayPlayQueueUpdateFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'SyncPlayPlayQueueUpdate',
-  json,
-  ($checkedConvert) {
-    final val = SyncPlayPlayQueueUpdate(
-      groupId: $checkedConvert('GroupId', (v) => v as String?),
-      data: $checkedConvert(
-        'Data',
-        (v) => v == null
-            ? null
-            : PlayQueueUpdate.fromJson(v as Map<String, dynamic>),
-      ),
-      type: $checkedConvert(
-        'Type',
-        (v) =>
-            $enumDecodeNullable(_$GroupUpdateTypeEnumMap, v) ??
-            GroupUpdateType.playQueue,
-      ),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'groupId': 'GroupId', 'data': 'Data', 'type': 'Type'},
-);
+) => $checkedCreate('SyncPlayPlayQueueUpdate', json, ($checkedConvert) {
+  final val = SyncPlayPlayQueueUpdate(
+    groupId: $checkedConvert('GroupId', (v) => v as String?),
+    data: $checkedConvert(
+      'Data',
+      (v) => v == null
+          ? null
+          : PlayQueueUpdate.fromJson(v as Map<String, dynamic>),
+    ),
+    type: $checkedConvert(
+      'Type',
+      (v) =>
+          $enumDecodeNullable(_$GroupUpdateTypeEnumMap, v) ??
+          GroupUpdateType.playQueue,
+    ),
+  );
+  return val;
+}, fieldKeyMap: const {'groupId': 'GroupId', 'data': 'Data', 'type': 'Type'});
 
 Map<String, dynamic> _$SyncPlayPlayQueueUpdateToJson(
   SyncPlayPlayQueueUpdate instance,

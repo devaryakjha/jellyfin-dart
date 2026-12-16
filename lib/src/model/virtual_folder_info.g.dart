@@ -24,7 +24,8 @@ abstract class _$VirtualFolderInfoCWProxy {
   VirtualFolderInfo refreshStatus(String? refreshStatus);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `VirtualFolderInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `VirtualFolderInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -79,14 +80,15 @@ class _$VirtualFolderInfoCWProxyImpl implements _$VirtualFolderInfoCWProxy {
   VirtualFolderInfo refreshStatus(String? refreshStatus) =>
       call(refreshStatus: refreshStatus);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `VirtualFolderInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `VirtualFolderInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// VirtualFolderInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   VirtualFolderInfo call({
     Object? name = const $CopyWithPlaceholder(),
     Object? locations = const $CopyWithPlaceholder(),

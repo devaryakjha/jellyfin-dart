@@ -22,7 +22,8 @@ abstract class _$ConfigImageTypesCWProxy {
   ConfigImageTypes stillSizes(List<String>? stillSizes);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ConfigImageTypes(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ConfigImageTypes(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -73,14 +74,15 @@ class _$ConfigImageTypesCWProxyImpl implements _$ConfigImageTypesCWProxy {
   ConfigImageTypes stillSizes(List<String>? stillSizes) =>
       call(stillSizes: stillSizes);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ConfigImageTypes(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ConfigImageTypes(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// ConfigImageTypes(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   ConfigImageTypes call({
     Object? backdropSizes = const $CopyWithPlaceholder(),
     Object? baseUrl = const $CopyWithPlaceholder(),

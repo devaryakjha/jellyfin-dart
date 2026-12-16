@@ -16,7 +16,8 @@ abstract class _$BufferRequestDtoCWProxy {
   BufferRequestDto playlistItemId(String? playlistItemId);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `BufferRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BufferRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -51,14 +52,15 @@ class _$BufferRequestDtoCWProxyImpl implements _$BufferRequestDtoCWProxy {
   BufferRequestDto playlistItemId(String? playlistItemId) =>
       call(playlistItemId: playlistItemId);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `BufferRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BufferRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// BufferRequestDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   BufferRequestDto call({
     Object? when_ = const $CopyWithPlaceholder(),
     Object? positionTicks = const $CopyWithPlaceholder(),

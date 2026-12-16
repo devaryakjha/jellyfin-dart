@@ -26,7 +26,8 @@ abstract class _$MetadataOptionsCWProxy {
   MetadataOptions imageFetcherOrder(List<String>? imageFetcherOrder);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MetadataOptions(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MetadataOptions(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -80,14 +81,15 @@ class _$MetadataOptionsCWProxyImpl implements _$MetadataOptionsCWProxy {
   MetadataOptions imageFetcherOrder(List<String>? imageFetcherOrder) =>
       call(imageFetcherOrder: imageFetcherOrder);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MetadataOptions(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MetadataOptions(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// MetadataOptions(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   MetadataOptions call({
     Object? itemType = const $CopyWithPlaceholder(),
     Object? disabledMetadataSavers = const $CopyWithPlaceholder(),

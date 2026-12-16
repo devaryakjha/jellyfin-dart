@@ -16,7 +16,8 @@ abstract class _$ThemeMediaResultCWProxy {
   ThemeMediaResult ownerId(String? ownerId);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ThemeMediaResult(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ThemeMediaResult(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -50,14 +51,15 @@ class _$ThemeMediaResultCWProxyImpl implements _$ThemeMediaResultCWProxy {
   @override
   ThemeMediaResult ownerId(String? ownerId) => call(ownerId: ownerId);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ThemeMediaResult(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ThemeMediaResult(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// ThemeMediaResult(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   ThemeMediaResult call({
     Object? items = const $CopyWithPlaceholder(),
     Object? totalRecordCount = const $CopyWithPlaceholder(),

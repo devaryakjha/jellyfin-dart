@@ -18,7 +18,8 @@ abstract class _$GroupInfoDtoCWProxy {
   GroupInfoDto lastUpdatedAt(DateTime? lastUpdatedAt);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `GroupInfoDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `GroupInfoDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -57,14 +58,15 @@ class _$GroupInfoDtoCWProxyImpl implements _$GroupInfoDtoCWProxy {
   GroupInfoDto lastUpdatedAt(DateTime? lastUpdatedAt) =>
       call(lastUpdatedAt: lastUpdatedAt);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `GroupInfoDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `GroupInfoDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// GroupInfoDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   GroupInfoDto call({
     Object? groupId = const $CopyWithPlaceholder(),
     Object? groupName = const $CopyWithPlaceholder(),

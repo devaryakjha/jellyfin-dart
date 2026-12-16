@@ -42,7 +42,8 @@ abstract class _$LiveTvOptionsCWProxy {
   LiveTvOptions saveRecordingImages(bool? saveRecordingImages);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LiveTvOptions(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LiveTvOptions(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -139,14 +140,15 @@ class _$LiveTvOptionsCWProxyImpl implements _$LiveTvOptionsCWProxy {
   LiveTvOptions saveRecordingImages(bool? saveRecordingImages) =>
       call(saveRecordingImages: saveRecordingImages);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LiveTvOptions(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LiveTvOptions(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// LiveTvOptions(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   LiveTvOptions call({
     Object? guideDays = const $CopyWithPlaceholder(),
     Object? recordingPath = const $CopyWithPlaceholder(),

@@ -12,7 +12,8 @@ abstract class _$MovePlaylistItemRequestDtoCWProxy {
   MovePlaylistItemRequestDto newIndex(int? newIndex);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MovePlaylistItemRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MovePlaylistItemRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -37,14 +38,15 @@ class _$MovePlaylistItemRequestDtoCWProxyImpl
   MovePlaylistItemRequestDto newIndex(int? newIndex) =>
       call(newIndex: newIndex);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MovePlaylistItemRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MovePlaylistItemRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// MovePlaylistItemRequestDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   MovePlaylistItemRequestDto call({
     Object? playlistItemId = const $CopyWithPlaceholder(),
     Object? newIndex = const $CopyWithPlaceholder(),

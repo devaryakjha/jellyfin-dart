@@ -12,7 +12,8 @@ abstract class _$CustomDatabaseOptionCWProxy {
   CustomDatabaseOption value(String? value);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CustomDatabaseOption(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomDatabaseOption(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -35,14 +36,15 @@ class _$CustomDatabaseOptionCWProxyImpl
   @override
   CustomDatabaseOption value(String? value) => call(value: value);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CustomDatabaseOption(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomDatabaseOption(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// CustomDatabaseOption(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   CustomDatabaseOption call({
     Object? key = const $CopyWithPlaceholder(),
     Object? value = const $CopyWithPlaceholder(),

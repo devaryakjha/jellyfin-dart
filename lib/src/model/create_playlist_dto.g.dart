@@ -20,7 +20,8 @@ abstract class _$CreatePlaylistDtoCWProxy {
   CreatePlaylistDto isPublic(bool? isPublic);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CreatePlaylistDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CreatePlaylistDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -63,14 +64,15 @@ class _$CreatePlaylistDtoCWProxyImpl implements _$CreatePlaylistDtoCWProxy {
   @override
   CreatePlaylistDto isPublic(bool? isPublic) => call(isPublic: isPublic);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CreatePlaylistDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CreatePlaylistDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// CreatePlaylistDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   CreatePlaylistDto call({
     Object? name = const $CopyWithPlaceholder(),
     Object? ids = const $CopyWithPlaceholder(),

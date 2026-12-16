@@ -20,7 +20,8 @@ abstract class _$CodecProfileCWProxy {
   CodecProfile subContainer(String? subContainer);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CodecProfile(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CodecProfile(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -64,14 +65,15 @@ class _$CodecProfileCWProxyImpl implements _$CodecProfileCWProxy {
   CodecProfile subContainer(String? subContainer) =>
       call(subContainer: subContainer);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CodecProfile(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CodecProfile(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// CodecProfile(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   CodecProfile call({
     Object? type = const $CopyWithPlaceholder(),
     Object? conditions = const $CopyWithPlaceholder(),

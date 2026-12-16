@@ -12,7 +12,8 @@ abstract class _$SearchHintResultCWProxy {
   SearchHintResult totalRecordCount(int? totalRecordCount);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SearchHintResult(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SearchHintResult(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -36,14 +37,15 @@ class _$SearchHintResultCWProxyImpl implements _$SearchHintResultCWProxy {
   SearchHintResult totalRecordCount(int? totalRecordCount) =>
       call(totalRecordCount: totalRecordCount);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SearchHintResult(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SearchHintResult(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SearchHintResult(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SearchHintResult call({
     Object? searchHints = const $CopyWithPlaceholder(),
     Object? totalRecordCount = const $CopyWithPlaceholder(),

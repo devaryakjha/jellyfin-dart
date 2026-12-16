@@ -14,7 +14,8 @@ abstract class _$MessageCommandCWProxy {
   MessageCommand timeoutMs(int? timeoutMs);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MessageCommand(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MessageCommand(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -39,14 +40,15 @@ class _$MessageCommandCWProxyImpl implements _$MessageCommandCWProxy {
   @override
   MessageCommand timeoutMs(int? timeoutMs) => call(timeoutMs: timeoutMs);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MessageCommand(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MessageCommand(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// MessageCommand(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   MessageCommand call({
     Object? header = const $CopyWithPlaceholder(),
     Object? text = const $CopyWithPlaceholder(),

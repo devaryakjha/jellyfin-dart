@@ -20,7 +20,8 @@ abstract class _$CultureDtoCWProxy {
   );
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CultureDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CultureDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -61,14 +62,15 @@ class _$CultureDtoCWProxyImpl implements _$CultureDtoCWProxy {
     List<String>? threeLetterISOLanguageNames,
   ) => call(threeLetterISOLanguageNames: threeLetterISOLanguageNames);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CultureDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CultureDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// CultureDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   CultureDto call({
     Object? name = const $CopyWithPlaceholder(),
     Object? displayName = const $CopyWithPlaceholder(),

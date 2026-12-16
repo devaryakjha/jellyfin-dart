@@ -12,7 +12,8 @@ abstract class _$RestartRequiredMessageCWProxy {
   RestartRequiredMessage messageType(SessionMessageType? messageType);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `RestartRequiredMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RestartRequiredMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -40,14 +41,15 @@ class _$RestartRequiredMessageCWProxyImpl
   RestartRequiredMessage messageType(SessionMessageType? messageType) =>
       call(messageType: messageType);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `RestartRequiredMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RestartRequiredMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// RestartRequiredMessage(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   RestartRequiredMessage call({
     Object? messageId = const $CopyWithPlaceholder(),
     Object? messageType = const $CopyWithPlaceholder(),
@@ -79,23 +81,18 @@ extension $RestartRequiredMessageCopyWith on RestartRequiredMessage {
 
 RestartRequiredMessage _$RestartRequiredMessageFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'RestartRequiredMessage',
-  json,
-  ($checkedConvert) {
-    final val = RestartRequiredMessage(
-      messageId: $checkedConvert('MessageId', (v) => v as String?),
-      messageType: $checkedConvert(
-        'MessageType',
-        (v) =>
-            $enumDecodeNullable(_$SessionMessageTypeEnumMap, v) ??
-            SessionMessageType.restartRequired,
-      ),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'messageId': 'MessageId', 'messageType': 'MessageType'},
-);
+) => $checkedCreate('RestartRequiredMessage', json, ($checkedConvert) {
+  final val = RestartRequiredMessage(
+    messageId: $checkedConvert('MessageId', (v) => v as String?),
+    messageType: $checkedConvert(
+      'MessageType',
+      (v) =>
+          $enumDecodeNullable(_$SessionMessageTypeEnumMap, v) ??
+          SessionMessageType.restartRequired,
+    ),
+  );
+  return val;
+}, fieldKeyMap: const {'messageId': 'MessageId', 'messageType': 'MessageType'});
 
 Map<String, dynamic> _$RestartRequiredMessageToJson(
   RestartRequiredMessage instance,

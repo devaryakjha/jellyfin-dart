@@ -10,7 +10,8 @@ abstract class _$CollectionCreationResultCWProxy {
   CollectionCreationResult id(String? id);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CollectionCreationResult(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CollectionCreationResult(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -30,14 +31,15 @@ class _$CollectionCreationResultCWProxyImpl
   @override
   CollectionCreationResult id(String? id) => call(id: id);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CollectionCreationResult(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CollectionCreationResult(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// CollectionCreationResult(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   CollectionCreationResult call({Object? id = const $CopyWithPlaceholder()}) {
     return CollectionCreationResult(
       id: id == const $CopyWithPlaceholder()

@@ -10,7 +10,8 @@ abstract class _$JoinGroupRequestDtoCWProxy {
   JoinGroupRequestDto groupId(String? groupId);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `JoinGroupRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `JoinGroupRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -29,14 +30,15 @@ class _$JoinGroupRequestDtoCWProxyImpl implements _$JoinGroupRequestDtoCWProxy {
   @override
   JoinGroupRequestDto groupId(String? groupId) => call(groupId: groupId);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `JoinGroupRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `JoinGroupRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// JoinGroupRequestDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   JoinGroupRequestDto call({Object? groupId = const $CopyWithPlaceholder()}) {
     return JoinGroupRequestDto(
       groupId: groupId == const $CopyWithPlaceholder()

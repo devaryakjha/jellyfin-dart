@@ -22,7 +22,8 @@ abstract class _$InstallationInfoCWProxy {
   InstallationInfo packageInfo(PackageInfo? packageInfo);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `InstallationInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `InstallationInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -68,14 +69,15 @@ class _$InstallationInfoCWProxyImpl implements _$InstallationInfoCWProxy {
   InstallationInfo packageInfo(PackageInfo? packageInfo) =>
       call(packageInfo: packageInfo);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `InstallationInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `InstallationInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// InstallationInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   InstallationInfo call({
     Object? guid = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),

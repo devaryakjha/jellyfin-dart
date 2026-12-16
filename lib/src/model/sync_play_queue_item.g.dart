@@ -12,7 +12,8 @@ abstract class _$SyncPlayQueueItemCWProxy {
   SyncPlayQueueItem playlistItemId(String? playlistItemId);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SyncPlayQueueItem(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SyncPlayQueueItem(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -35,14 +36,15 @@ class _$SyncPlayQueueItemCWProxyImpl implements _$SyncPlayQueueItemCWProxy {
   SyncPlayQueueItem playlistItemId(String? playlistItemId) =>
       call(playlistItemId: playlistItemId);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SyncPlayQueueItem(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SyncPlayQueueItem(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SyncPlayQueueItem(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SyncPlayQueueItem call({
     Object? itemId = const $CopyWithPlaceholder(),
     Object? playlistItemId = const $CopyWithPlaceholder(),
@@ -74,18 +76,13 @@ extension $SyncPlayQueueItemCopyWith on SyncPlayQueueItem {
 
 SyncPlayQueueItem _$SyncPlayQueueItemFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'SyncPlayQueueItem',
-  json,
-  ($checkedConvert) {
-    final val = SyncPlayQueueItem(
-      itemId: $checkedConvert('ItemId', (v) => v as String?),
-      playlistItemId: $checkedConvert('PlaylistItemId', (v) => v as String?),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'itemId': 'ItemId', 'playlistItemId': 'PlaylistItemId'},
-);
+) => $checkedCreate('SyncPlayQueueItem', json, ($checkedConvert) {
+  final val = SyncPlayQueueItem(
+    itemId: $checkedConvert('ItemId', (v) => v as String?),
+    playlistItemId: $checkedConvert('PlaylistItemId', (v) => v as String?),
+  );
+  return val;
+}, fieldKeyMap: const {'itemId': 'ItemId', 'playlistItemId': 'PlaylistItemId'});
 
 Map<String, dynamic> _$SyncPlayQueueItemToJson(SyncPlayQueueItem instance) =>
     <String, dynamic>{

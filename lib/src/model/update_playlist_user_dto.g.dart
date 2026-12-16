@@ -10,7 +10,8 @@ abstract class _$UpdatePlaylistUserDtoCWProxy {
   UpdatePlaylistUserDto canEdit(bool? canEdit);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UpdatePlaylistUserDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UpdatePlaylistUserDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -30,14 +31,15 @@ class _$UpdatePlaylistUserDtoCWProxyImpl
   @override
   UpdatePlaylistUserDto canEdit(bool? canEdit) => call(canEdit: canEdit);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UpdatePlaylistUserDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UpdatePlaylistUserDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// UpdatePlaylistUserDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   UpdatePlaylistUserDto call({Object? canEdit = const $CopyWithPlaceholder()}) {
     return UpdatePlaylistUserDto(
       canEdit: canEdit == const $CopyWithPlaceholder()

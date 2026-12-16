@@ -16,7 +16,8 @@ abstract class _$DirectPlayProfileCWProxy {
   DirectPlayProfile type(DlnaProfileType? type);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DirectPlayProfile(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DirectPlayProfile(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -51,14 +52,15 @@ class _$DirectPlayProfileCWProxyImpl implements _$DirectPlayProfileCWProxy {
   @override
   DirectPlayProfile type(DlnaProfileType? type) => call(type: type);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DirectPlayProfile(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DirectPlayProfile(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// DirectPlayProfile(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   DirectPlayProfile call({
     Object? container = const $CopyWithPlaceholder(),
     Object? audioCodec = const $CopyWithPlaceholder(),

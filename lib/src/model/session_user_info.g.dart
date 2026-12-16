@@ -12,7 +12,8 @@ abstract class _$SessionUserInfoCWProxy {
   SessionUserInfo userName(String? userName);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SessionUserInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SessionUserInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -34,14 +35,15 @@ class _$SessionUserInfoCWProxyImpl implements _$SessionUserInfoCWProxy {
   @override
   SessionUserInfo userName(String? userName) => call(userName: userName);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SessionUserInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SessionUserInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SessionUserInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SessionUserInfo call({
     Object? userId = const $CopyWithPlaceholder(),
     Object? userName = const $CopyWithPlaceholder(),
@@ -71,18 +73,13 @@ extension $SessionUserInfoCopyWith on SessionUserInfo {
 // **************************************************************************
 
 SessionUserInfo _$SessionUserInfoFromJson(Map<String, dynamic> json) =>
-    $checkedCreate(
-      'SessionUserInfo',
-      json,
-      ($checkedConvert) {
-        final val = SessionUserInfo(
-          userId: $checkedConvert('UserId', (v) => v as String?),
-          userName: $checkedConvert('UserName', (v) => v as String?),
-        );
-        return val;
-      },
-      fieldKeyMap: const {'userId': 'UserId', 'userName': 'UserName'},
-    );
+    $checkedCreate('SessionUserInfo', json, ($checkedConvert) {
+      final val = SessionUserInfo(
+        userId: $checkedConvert('UserId', (v) => v as String?),
+        userName: $checkedConvert('UserName', (v) => v as String?),
+      );
+      return val;
+    }, fieldKeyMap: const {'userId': 'UserId', 'userName': 'UserName'});
 
 Map<String, dynamic> _$SessionUserInfoToJson(SessionUserInfo instance) =>
     <String, dynamic>{

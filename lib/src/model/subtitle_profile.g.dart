@@ -18,7 +18,8 @@ abstract class _$SubtitleProfileCWProxy {
   SubtitleProfile container(String? container);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SubtitleProfile(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SubtitleProfile(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -56,14 +57,15 @@ class _$SubtitleProfileCWProxyImpl implements _$SubtitleProfileCWProxy {
   @override
   SubtitleProfile container(String? container) => call(container: container);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SubtitleProfile(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SubtitleProfile(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SubtitleProfile(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SubtitleProfile call({
     Object? format = const $CopyWithPlaceholder(),
     Object? method = const $CopyWithPlaceholder(),

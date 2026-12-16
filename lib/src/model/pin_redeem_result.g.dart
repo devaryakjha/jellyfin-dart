@@ -12,7 +12,8 @@ abstract class _$PinRedeemResultCWProxy {
   PinRedeemResult usersReset(List<String>? usersReset);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PinRedeemResult(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PinRedeemResult(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -35,14 +36,15 @@ class _$PinRedeemResultCWProxyImpl implements _$PinRedeemResultCWProxy {
   PinRedeemResult usersReset(List<String>? usersReset) =>
       call(usersReset: usersReset);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PinRedeemResult(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PinRedeemResult(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// PinRedeemResult(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   PinRedeemResult call({
     Object? success = const $CopyWithPlaceholder(),
     Object? usersReset = const $CopyWithPlaceholder(),
@@ -72,21 +74,16 @@ extension $PinRedeemResultCopyWith on PinRedeemResult {
 // **************************************************************************
 
 PinRedeemResult _$PinRedeemResultFromJson(Map<String, dynamic> json) =>
-    $checkedCreate(
-      'PinRedeemResult',
-      json,
-      ($checkedConvert) {
-        final val = PinRedeemResult(
-          success: $checkedConvert('Success', (v) => v as bool?),
-          usersReset: $checkedConvert(
-            'UsersReset',
-            (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
-          ),
-        );
-        return val;
-      },
-      fieldKeyMap: const {'success': 'Success', 'usersReset': 'UsersReset'},
-    );
+    $checkedCreate('PinRedeemResult', json, ($checkedConvert) {
+      final val = PinRedeemResult(
+        success: $checkedConvert('Success', (v) => v as bool?),
+        usersReset: $checkedConvert(
+          'UsersReset',
+          (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+        ),
+      );
+      return val;
+    }, fieldKeyMap: const {'success': 'Success', 'usersReset': 'UsersReset'});
 
 Map<String, dynamic> _$PinRedeemResultToJson(PinRedeemResult instance) =>
     <String, dynamic>{

@@ -14,7 +14,8 @@ abstract class _$SyncPlayNotInGroupUpdateCWProxy {
   SyncPlayNotInGroupUpdate type(GroupUpdateType? type);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SyncPlayNotInGroupUpdate(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SyncPlayNotInGroupUpdate(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -44,14 +45,15 @@ class _$SyncPlayNotInGroupUpdateCWProxyImpl
   @override
   SyncPlayNotInGroupUpdate type(GroupUpdateType? type) => call(type: type);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SyncPlayNotInGroupUpdate(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SyncPlayNotInGroupUpdate(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SyncPlayNotInGroupUpdate(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SyncPlayNotInGroupUpdate call({
     Object? groupId = const $CopyWithPlaceholder(),
     Object? data = const $CopyWithPlaceholder(),
@@ -88,24 +90,19 @@ extension $SyncPlayNotInGroupUpdateCopyWith on SyncPlayNotInGroupUpdate {
 
 SyncPlayNotInGroupUpdate _$SyncPlayNotInGroupUpdateFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'SyncPlayNotInGroupUpdate',
-  json,
-  ($checkedConvert) {
-    final val = SyncPlayNotInGroupUpdate(
-      groupId: $checkedConvert('GroupId', (v) => v as String?),
-      data: $checkedConvert('Data', (v) => v as String?),
-      type: $checkedConvert(
-        'Type',
-        (v) =>
-            $enumDecodeNullable(_$GroupUpdateTypeEnumMap, v) ??
-            GroupUpdateType.notInGroup,
-      ),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'groupId': 'GroupId', 'data': 'Data', 'type': 'Type'},
-);
+) => $checkedCreate('SyncPlayNotInGroupUpdate', json, ($checkedConvert) {
+  final val = SyncPlayNotInGroupUpdate(
+    groupId: $checkedConvert('GroupId', (v) => v as String?),
+    data: $checkedConvert('Data', (v) => v as String?),
+    type: $checkedConvert(
+      'Type',
+      (v) =>
+          $enumDecodeNullable(_$GroupUpdateTypeEnumMap, v) ??
+          GroupUpdateType.notInGroup,
+    ),
+  );
+  return val;
+}, fieldKeyMap: const {'groupId': 'GroupId', 'data': 'Data', 'type': 'Type'});
 
 Map<String, dynamic> _$SyncPlayNotInGroupUpdateToJson(
   SyncPlayNotInGroupUpdate instance,

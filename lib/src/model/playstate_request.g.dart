@@ -14,7 +14,8 @@ abstract class _$PlaystateRequestCWProxy {
   PlaystateRequest controllingUserId(String? controllingUserId);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlaystateRequest(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaystateRequest(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -45,14 +46,15 @@ class _$PlaystateRequestCWProxyImpl implements _$PlaystateRequestCWProxy {
   PlaystateRequest controllingUserId(String? controllingUserId) =>
       call(controllingUserId: controllingUserId);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlaystateRequest(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaystateRequest(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// PlaystateRequest(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   PlaystateRequest call({
     Object? command = const $CopyWithPlaceholder(),
     Object? seekPositionTicks = const $CopyWithPlaceholder(),

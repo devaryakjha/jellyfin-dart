@@ -10,7 +10,8 @@ abstract class _$IgnoreWaitRequestDtoCWProxy {
   IgnoreWaitRequestDto ignoreWait(bool? ignoreWait);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `IgnoreWaitRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `IgnoreWaitRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -31,14 +32,15 @@ class _$IgnoreWaitRequestDtoCWProxyImpl
   IgnoreWaitRequestDto ignoreWait(bool? ignoreWait) =>
       call(ignoreWait: ignoreWait);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `IgnoreWaitRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `IgnoreWaitRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// IgnoreWaitRequestDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   IgnoreWaitRequestDto call({
     Object? ignoreWait = const $CopyWithPlaceholder(),
   }) {

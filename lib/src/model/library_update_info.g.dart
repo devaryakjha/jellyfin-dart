@@ -22,7 +22,8 @@ abstract class _$LibraryUpdateInfoCWProxy {
   LibraryUpdateInfo isEmpty(bool? isEmpty);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LibraryUpdateInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LibraryUpdateInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -73,14 +74,15 @@ class _$LibraryUpdateInfoCWProxyImpl implements _$LibraryUpdateInfoCWProxy {
   @override
   LibraryUpdateInfo isEmpty(bool? isEmpty) => call(isEmpty: isEmpty);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LibraryUpdateInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LibraryUpdateInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// LibraryUpdateInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   LibraryUpdateInfo call({
     Object? foldersAddedTo = const $CopyWithPlaceholder(),
     Object? foldersRemovedFrom = const $CopyWithPlaceholder(),

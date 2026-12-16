@@ -1,3 +1,9 @@
+## Unreleased
+
+- Update Dio to 5.11.1, Equatable to 3.0.0, copy_with_extension to 18.0.1 and json_annotation to 4.12.0. Apps with older major constraints on Equatable or copy_with_extension may need to update them.
+- Regenerate the model helpers with current generators. Use stable Dart for development while retaining Dart 3.9 support for consumers.
+- Create GitHub releases from the matching changelog entry after pub.dev publishing succeeds.
+
 ## 0.2.0
 
 - Decode each response directly so unused model decoders can be tree-shaken. Raw plugin configuration now accepts arbitrary JSON.

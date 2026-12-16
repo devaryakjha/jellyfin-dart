@@ -28,7 +28,8 @@ abstract class _$SystemStorageDtoCWProxy {
   SystemStorageDto libraries(List<LibraryStorageDto>? libraries);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SystemStorageDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SystemStorageDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -87,14 +88,15 @@ class _$SystemStorageDtoCWProxyImpl implements _$SystemStorageDtoCWProxy {
   SystemStorageDto libraries(List<LibraryStorageDto>? libraries) =>
       call(libraries: libraries);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SystemStorageDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SystemStorageDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SystemStorageDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SystemStorageDto call({
     Object? programDataFolder = const $CopyWithPlaceholder(),
     Object? webFolder = const $CopyWithPlaceholder(),

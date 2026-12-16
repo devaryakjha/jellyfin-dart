@@ -24,7 +24,8 @@ abstract class _$ImageInfoCWProxy {
   ImageInfo size(int? size);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ImageInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ImageInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -73,14 +74,15 @@ class _$ImageInfoCWProxyImpl implements _$ImageInfoCWProxy {
   @override
   ImageInfo size(int? size) => call(size: size);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ImageInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ImageInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// ImageInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   ImageInfo call({
     Object? imageType = const $CopyWithPlaceholder(),
     Object? imageIndex = const $CopyWithPlaceholder(),

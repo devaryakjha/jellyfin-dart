@@ -14,7 +14,8 @@ abstract class _$SyncPlayGroupDoesNotExistUpdateCWProxy {
   SyncPlayGroupDoesNotExistUpdate type(GroupUpdateType? type);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SyncPlayGroupDoesNotExistUpdate(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SyncPlayGroupDoesNotExistUpdate(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -46,14 +47,15 @@ class _$SyncPlayGroupDoesNotExistUpdateCWProxyImpl
   SyncPlayGroupDoesNotExistUpdate type(GroupUpdateType? type) =>
       call(type: type);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SyncPlayGroupDoesNotExistUpdate(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SyncPlayGroupDoesNotExistUpdate(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SyncPlayGroupDoesNotExistUpdate(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SyncPlayGroupDoesNotExistUpdate call({
     Object? groupId = const $CopyWithPlaceholder(),
     Object? data = const $CopyWithPlaceholder(),
@@ -91,24 +93,19 @@ extension $SyncPlayGroupDoesNotExistUpdateCopyWith
 
 SyncPlayGroupDoesNotExistUpdate _$SyncPlayGroupDoesNotExistUpdateFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'SyncPlayGroupDoesNotExistUpdate',
-  json,
-  ($checkedConvert) {
-    final val = SyncPlayGroupDoesNotExistUpdate(
-      groupId: $checkedConvert('GroupId', (v) => v as String?),
-      data: $checkedConvert('Data', (v) => v as String?),
-      type: $checkedConvert(
-        'Type',
-        (v) =>
-            $enumDecodeNullable(_$GroupUpdateTypeEnumMap, v) ??
-            GroupUpdateType.groupDoesNotExist,
-      ),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'groupId': 'GroupId', 'data': 'Data', 'type': 'Type'},
-);
+) => $checkedCreate('SyncPlayGroupDoesNotExistUpdate', json, ($checkedConvert) {
+  final val = SyncPlayGroupDoesNotExistUpdate(
+    groupId: $checkedConvert('GroupId', (v) => v as String?),
+    data: $checkedConvert('Data', (v) => v as String?),
+    type: $checkedConvert(
+      'Type',
+      (v) =>
+          $enumDecodeNullable(_$GroupUpdateTypeEnumMap, v) ??
+          GroupUpdateType.groupDoesNotExist,
+    ),
+  );
+  return val;
+}, fieldKeyMap: const {'groupId': 'GroupId', 'data': 'Data', 'type': 'Type'});
 
 Map<String, dynamic> _$SyncPlayGroupDoesNotExistUpdateToJson(
   SyncPlayGroupDoesNotExistUpdate instance,

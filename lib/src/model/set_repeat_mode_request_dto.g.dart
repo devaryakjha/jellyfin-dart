@@ -10,7 +10,8 @@ abstract class _$SetRepeatModeRequestDtoCWProxy {
   SetRepeatModeRequestDto mode(GroupRepeatMode? mode);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SetRepeatModeRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SetRepeatModeRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -30,14 +31,15 @@ class _$SetRepeatModeRequestDtoCWProxyImpl
   @override
   SetRepeatModeRequestDto mode(GroupRepeatMode? mode) => call(mode: mode);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SetRepeatModeRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SetRepeatModeRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SetRepeatModeRequestDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SetRepeatModeRequestDto call({Object? mode = const $CopyWithPlaceholder()}) {
     return SetRepeatModeRequestDto(
       mode: mode == const $CopyWithPlaceholder()

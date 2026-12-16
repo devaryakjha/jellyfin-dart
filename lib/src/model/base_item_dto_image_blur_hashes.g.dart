@@ -34,7 +34,8 @@ abstract class _$BaseItemDtoImageBlurHashesCWProxy {
   BaseItemDtoImageBlurHashes profile(Map<String, String>? profile);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `BaseItemDtoImageBlurHashes(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BaseItemDtoImageBlurHashes(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -115,14 +116,15 @@ class _$BaseItemDtoImageBlurHashesCWProxyImpl
   BaseItemDtoImageBlurHashes profile(Map<String, String>? profile) =>
       call(profile: profile);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `BaseItemDtoImageBlurHashes(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BaseItemDtoImageBlurHashes(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// BaseItemDtoImageBlurHashes(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   BaseItemDtoImageBlurHashes call({
     Object? primary = const $CopyWithPlaceholder(),
     Object? art = const $CopyWithPlaceholder(),

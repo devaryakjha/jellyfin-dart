@@ -36,7 +36,8 @@ abstract class _$TranscodingInfoCWProxy {
   TranscodingInfo transcodeReasons(List<TranscodeReason>? transcodeReasons);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `TranscodingInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TranscodingInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -114,14 +115,15 @@ class _$TranscodingInfoCWProxyImpl implements _$TranscodingInfoCWProxy {
   TranscodingInfo transcodeReasons(List<TranscodeReason>? transcodeReasons) =>
       call(transcodeReasons: transcodeReasons);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `TranscodingInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TranscodingInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// TranscodingInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   TranscodingInfo call({
     Object? audioCodec = const $CopyWithPlaceholder(),
     Object? videoCodec = const $CopyWithPlaceholder(),

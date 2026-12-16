@@ -24,7 +24,8 @@ abstract class _$PublicSystemInfoCWProxy {
   PublicSystemInfo startupWizardCompleted(bool? startupWizardCompleted);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PublicSystemInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicSystemInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -75,14 +76,15 @@ class _$PublicSystemInfoCWProxyImpl implements _$PublicSystemInfoCWProxy {
   PublicSystemInfo startupWizardCompleted(bool? startupWizardCompleted) =>
       call(startupWizardCompleted: startupWizardCompleted);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PublicSystemInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicSystemInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// PublicSystemInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   PublicSystemInfo call({
     Object? localAddress = const $CopyWithPlaceholder(),
     Object? serverName = const $CopyWithPlaceholder(),

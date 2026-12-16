@@ -12,7 +12,8 @@ abstract class _$UserDataChangeInfoCWProxy {
   UserDataChangeInfo userDataList(List<UserItemDataDto>? userDataList);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UserDataChangeInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UserDataChangeInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -38,14 +39,15 @@ class _$UserDataChangeInfoCWProxyImpl implements _$UserDataChangeInfoCWProxy {
   UserDataChangeInfo userDataList(List<UserItemDataDto>? userDataList) =>
       call(userDataList: userDataList);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UserDataChangeInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UserDataChangeInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// UserDataChangeInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   UserDataChangeInfo call({
     Object? userId = const $CopyWithPlaceholder(),
     Object? userDataList = const $CopyWithPlaceholder(),
@@ -76,25 +78,18 @@ extension $UserDataChangeInfoCopyWith on UserDataChangeInfo {
 // **************************************************************************
 
 UserDataChangeInfo _$UserDataChangeInfoFromJson(Map<String, dynamic> json) =>
-    $checkedCreate(
-      'UserDataChangeInfo',
-      json,
-      ($checkedConvert) {
-        final val = UserDataChangeInfo(
-          userId: $checkedConvert('UserId', (v) => v as String?),
-          userDataList: $checkedConvert(
-            'UserDataList',
-            (v) => (v as List<dynamic>?)
-                ?.map(
-                  (e) => UserItemDataDto.fromJson(e as Map<String, dynamic>),
-                )
-                .toList(),
-          ),
-        );
-        return val;
-      },
-      fieldKeyMap: const {'userId': 'UserId', 'userDataList': 'UserDataList'},
-    );
+    $checkedCreate('UserDataChangeInfo', json, ($checkedConvert) {
+      final val = UserDataChangeInfo(
+        userId: $checkedConvert('UserId', (v) => v as String?),
+        userDataList: $checkedConvert(
+          'UserDataList',
+          (v) => (v as List<dynamic>?)
+              ?.map((e) => UserItemDataDto.fromJson(e as Map<String, dynamic>))
+              .toList(),
+        ),
+      );
+      return val;
+    }, fieldKeyMap: const {'userId': 'UserId', 'userDataList': 'UserDataList'});
 
 Map<String, dynamic> _$UserDataChangeInfoToJson(UserDataChangeInfo instance) =>
     <String, dynamic>{

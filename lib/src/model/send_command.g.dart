@@ -20,7 +20,8 @@ abstract class _$SendCommandCWProxy {
   SendCommand emittedAt(DateTime? emittedAt);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SendCommand(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SendCommand(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -63,14 +64,15 @@ class _$SendCommandCWProxyImpl implements _$SendCommandCWProxy {
   @override
   SendCommand emittedAt(DateTime? emittedAt) => call(emittedAt: emittedAt);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SendCommand(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SendCommand(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SendCommand(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SendCommand call({
     Object? groupId = const $CopyWithPlaceholder(),
     Object? playlistItemId = const $CopyWithPlaceholder(),

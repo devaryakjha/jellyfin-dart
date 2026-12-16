@@ -28,7 +28,8 @@ abstract class _$SubtitleOptionsCWProxy {
   SubtitleOptions requirePerfectMatch(bool? requirePerfectMatch);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SubtitleOptions(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SubtitleOptions(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -92,14 +93,15 @@ class _$SubtitleOptionsCWProxyImpl implements _$SubtitleOptionsCWProxy {
   SubtitleOptions requirePerfectMatch(bool? requirePerfectMatch) =>
       call(requirePerfectMatch: requirePerfectMatch);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SubtitleOptions(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SubtitleOptions(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SubtitleOptions(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SubtitleOptions call({
     Object? skipIfEmbeddedSubtitlesPresent = const $CopyWithPlaceholder(),
     Object? skipIfAudioTrackMatches = const $CopyWithPlaceholder(),

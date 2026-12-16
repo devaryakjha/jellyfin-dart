@@ -32,7 +32,8 @@ abstract class _$AuthenticationInfoCWProxy {
   AuthenticationInfo userName(String? userName);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `AuthenticationInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AuthenticationInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -103,14 +104,15 @@ class _$AuthenticationInfoCWProxyImpl implements _$AuthenticationInfoCWProxy {
   @override
   AuthenticationInfo userName(String? userName) => call(userName: userName);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `AuthenticationInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AuthenticationInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// AuthenticationInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   AuthenticationInfo call({
     Object? id = const $CopyWithPlaceholder(),
     Object? accessToken = const $CopyWithPlaceholder(),

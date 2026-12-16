@@ -12,7 +12,8 @@ abstract class _$EndPointInfoCWProxy {
   EndPointInfo isInNetwork(bool? isInNetwork);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `EndPointInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `EndPointInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -34,14 +35,15 @@ class _$EndPointInfoCWProxyImpl implements _$EndPointInfoCWProxy {
   @override
   EndPointInfo isInNetwork(bool? isInNetwork) => call(isInNetwork: isInNetwork);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `EndPointInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `EndPointInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// EndPointInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   EndPointInfo call({
     Object? isLocal = const $CopyWithPlaceholder(),
     Object? isInNetwork = const $CopyWithPlaceholder(),
@@ -71,18 +73,13 @@ extension $EndPointInfoCopyWith on EndPointInfo {
 // **************************************************************************
 
 EndPointInfo _$EndPointInfoFromJson(Map<String, dynamic> json) =>
-    $checkedCreate(
-      'EndPointInfo',
-      json,
-      ($checkedConvert) {
-        final val = EndPointInfo(
-          isLocal: $checkedConvert('IsLocal', (v) => v as bool?),
-          isInNetwork: $checkedConvert('IsInNetwork', (v) => v as bool?),
-        );
-        return val;
-      },
-      fieldKeyMap: const {'isLocal': 'IsLocal', 'isInNetwork': 'IsInNetwork'},
-    );
+    $checkedCreate('EndPointInfo', json, ($checkedConvert) {
+      final val = EndPointInfo(
+        isLocal: $checkedConvert('IsLocal', (v) => v as bool?),
+        isInNetwork: $checkedConvert('IsInNetwork', (v) => v as bool?),
+      );
+      return val;
+    }, fieldKeyMap: const {'isLocal': 'IsLocal', 'isInNetwork': 'IsInNetwork'});
 
 Map<String, dynamic> _$EndPointInfoToJson(EndPointInfo instance) =>
     <String, dynamic>{

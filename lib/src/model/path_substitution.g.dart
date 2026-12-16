@@ -12,7 +12,8 @@ abstract class _$PathSubstitutionCWProxy {
   PathSubstitution to(String? to);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PathSubstitution(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PathSubstitution(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -34,14 +35,15 @@ class _$PathSubstitutionCWProxyImpl implements _$PathSubstitutionCWProxy {
   @override
   PathSubstitution to(String? to) => call(to: to);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PathSubstitution(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PathSubstitution(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// PathSubstitution(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   PathSubstitution call({
     Object? from = const $CopyWithPlaceholder(),
     Object? to = const $CopyWithPlaceholder(),

@@ -14,7 +14,8 @@ abstract class _$LibraryStorageDtoCWProxy {
   LibraryStorageDto folders(List<FolderStorageDto>? folders);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LibraryStorageDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LibraryStorageDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -44,14 +45,15 @@ class _$LibraryStorageDtoCWProxyImpl implements _$LibraryStorageDtoCWProxy {
   LibraryStorageDto folders(List<FolderStorageDto>? folders) =>
       call(folders: folders);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LibraryStorageDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LibraryStorageDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// LibraryStorageDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   LibraryStorageDto call({
     Object? id = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
@@ -87,26 +89,19 @@ extension $LibraryStorageDtoCopyWith on LibraryStorageDto {
 // **************************************************************************
 
 LibraryStorageDto _$LibraryStorageDtoFromJson(Map<String, dynamic> json) =>
-    $checkedCreate(
-      'LibraryStorageDto',
-      json,
-      ($checkedConvert) {
-        final val = LibraryStorageDto(
-          id: $checkedConvert('Id', (v) => v as String?),
-          name: $checkedConvert('Name', (v) => v as String?),
-          folders: $checkedConvert(
-            'Folders',
-            (v) => (v as List<dynamic>?)
-                ?.map(
-                  (e) => FolderStorageDto.fromJson(e as Map<String, dynamic>),
-                )
-                .toList(),
-          ),
-        );
-        return val;
-      },
-      fieldKeyMap: const {'id': 'Id', 'name': 'Name', 'folders': 'Folders'},
-    );
+    $checkedCreate('LibraryStorageDto', json, ($checkedConvert) {
+      final val = LibraryStorageDto(
+        id: $checkedConvert('Id', (v) => v as String?),
+        name: $checkedConvert('Name', (v) => v as String?),
+        folders: $checkedConvert(
+          'Folders',
+          (v) => (v as List<dynamic>?)
+              ?.map((e) => FolderStorageDto.fromJson(e as Map<String, dynamic>))
+              .toList(),
+        ),
+      );
+      return val;
+    }, fieldKeyMap: const {'id': 'Id', 'name': 'Name', 'folders': 'Folders'});
 
 Map<String, dynamic> _$LibraryStorageDtoToJson(LibraryStorageDto instance) =>
     <String, dynamic>{

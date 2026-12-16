@@ -17,11 +17,22 @@ jobs:
       - uses: dart-lang/setup-dart@v1
         with:
           sdk: ${{ matrix.sdk }}
-      - run: dart pub get
-      - run: dart analyze
-      - run: dart test checks
+      - name: Test the published API without development tools on Dart 3.9
+        if: matrix.sdk == '3.9.4'
+        run: |
+          cp checks/client_test.dart tool/size_probe.dart checks/consumer/
+          cd checks/consumer
+          dart pub get
+          dart test client_test.dart
+          dart compile aot-snapshot size_probe.dart -o /tmp/client.aot
+      - if: matrix.sdk == 'stable'
+        run: |
+          dart pub get
+          dart analyze
+          bash checks/release_notes.sh
+          dart test checks/client_test.dart
+          dart compile aot-snapshot tool/size_probe.dart -o /tmp/client.aot
       - name: Check public server info snapshot size
         run: |
-          dart compile aot-snapshot tool/size_probe.dart -o /tmp/client.aot
           wc -c /tmp/client.aot
           test "$(stat -c %s /tmp/client.aot)" -lt 2500000

@@ -16,7 +16,8 @@ abstract class _$TunerChannelMappingCWProxy {
   TunerChannelMapping id(String? id);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `TunerChannelMapping(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TunerChannelMapping(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -51,14 +52,15 @@ class _$TunerChannelMappingCWProxyImpl implements _$TunerChannelMappingCWProxy {
   @override
   TunerChannelMapping id(String? id) => call(id: id);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `TunerChannelMapping(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TunerChannelMapping(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// TunerChannelMapping(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   TunerChannelMapping call({
     Object? name = const $CopyWithPlaceholder(),
     Object? providerChannelName = const $CopyWithPlaceholder(),

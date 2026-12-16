@@ -14,7 +14,8 @@ abstract class _$ValidatePathDtoCWProxy {
   ValidatePathDto isFile(bool? isFile);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ValidatePathDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ValidatePathDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -40,14 +41,15 @@ class _$ValidatePathDtoCWProxyImpl implements _$ValidatePathDtoCWProxy {
   @override
   ValidatePathDto isFile(bool? isFile) => call(isFile: isFile);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ValidatePathDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ValidatePathDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// ValidatePathDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   ValidatePathDto call({
     Object? validateWritable = const $CopyWithPlaceholder(),
     Object? path = const $CopyWithPlaceholder(),

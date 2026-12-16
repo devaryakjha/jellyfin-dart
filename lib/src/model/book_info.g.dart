@@ -32,7 +32,8 @@ abstract class _$BookInfoCWProxy {
   BookInfo seriesName(String? seriesName);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `BookInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BookInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -103,14 +104,15 @@ class _$BookInfoCWProxyImpl implements _$BookInfoCWProxy {
   @override
   BookInfo seriesName(String? seriesName) => call(seriesName: seriesName);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `BookInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BookInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// BookInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   BookInfo call({
     Object? name = const $CopyWithPlaceholder(),
     Object? originalTitle = const $CopyWithPlaceholder(),

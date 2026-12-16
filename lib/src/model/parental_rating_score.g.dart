@@ -12,7 +12,8 @@ abstract class _$ParentalRatingScoreCWProxy {
   ParentalRatingScore subScore(int? subScore);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ParentalRatingScore(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ParentalRatingScore(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -34,14 +35,15 @@ class _$ParentalRatingScoreCWProxyImpl implements _$ParentalRatingScoreCWProxy {
   @override
   ParentalRatingScore subScore(int? subScore) => call(subScore: subScore);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ParentalRatingScore(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ParentalRatingScore(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// ParentalRatingScore(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   ParentalRatingScore call({
     Object? score = const $CopyWithPlaceholder(),
     Object? subScore = const $CopyWithPlaceholder(),

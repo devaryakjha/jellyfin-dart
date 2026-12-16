@@ -12,7 +12,8 @@ abstract class _$MediaUrlCWProxy {
   MediaUrl name(String? name);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MediaUrl(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MediaUrl(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -34,14 +35,15 @@ class _$MediaUrlCWProxyImpl implements _$MediaUrlCWProxy {
   @override
   MediaUrl name(String? name) => call(name: name);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MediaUrl(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MediaUrl(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// MediaUrl(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   MediaUrl call({
     Object? url = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),

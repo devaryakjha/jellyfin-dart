@@ -24,7 +24,8 @@ abstract class _$PackageInfoCWProxy {
   PackageInfo imageUrl(String? imageUrl);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PackageInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -74,14 +75,15 @@ class _$PackageInfoCWProxyImpl implements _$PackageInfoCWProxy {
   @override
   PackageInfo imageUrl(String? imageUrl) => call(imageUrl: imageUrl);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PackageInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// PackageInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   PackageInfo call({
     Object? name = const $CopyWithPlaceholder(),
     Object? description = const $CopyWithPlaceholder(),

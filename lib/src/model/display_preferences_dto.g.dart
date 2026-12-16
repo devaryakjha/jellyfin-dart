@@ -36,7 +36,8 @@ abstract class _$DisplayPreferencesDtoCWProxy {
   DisplayPreferencesDto client(String? client);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DisplayPreferencesDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DisplayPreferencesDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -119,14 +120,15 @@ class _$DisplayPreferencesDtoCWProxyImpl
   @override
   DisplayPreferencesDto client(String? client) => call(client: client);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DisplayPreferencesDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DisplayPreferencesDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// DisplayPreferencesDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   DisplayPreferencesDto call({
     Object? id = const $CopyWithPlaceholder(),
     Object? viewType = const $CopyWithPlaceholder(),

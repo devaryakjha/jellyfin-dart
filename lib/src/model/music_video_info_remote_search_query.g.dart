@@ -20,7 +20,8 @@ abstract class _$MusicVideoInfoRemoteSearchQueryCWProxy {
   );
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MusicVideoInfoRemoteSearchQuery(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MusicVideoInfoRemoteSearchQuery(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -60,14 +61,15 @@ class _$MusicVideoInfoRemoteSearchQueryCWProxyImpl
     bool? includeDisabledProviders,
   ) => call(includeDisabledProviders: includeDisabledProviders);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MusicVideoInfoRemoteSearchQuery(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MusicVideoInfoRemoteSearchQuery(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// MusicVideoInfoRemoteSearchQuery(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   MusicVideoInfoRemoteSearchQuery call({
     Object? searchInfo = const $CopyWithPlaceholder(),
     Object? itemId = const $CopyWithPlaceholder(),

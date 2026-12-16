@@ -12,7 +12,8 @@ abstract class _$OutboundKeepAliveMessageCWProxy {
   OutboundKeepAliveMessage messageType(SessionMessageType? messageType);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `OutboundKeepAliveMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OutboundKeepAliveMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -40,14 +41,15 @@ class _$OutboundKeepAliveMessageCWProxyImpl
   OutboundKeepAliveMessage messageType(SessionMessageType? messageType) =>
       call(messageType: messageType);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `OutboundKeepAliveMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OutboundKeepAliveMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// OutboundKeepAliveMessage(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   OutboundKeepAliveMessage call({
     Object? messageId = const $CopyWithPlaceholder(),
     Object? messageType = const $CopyWithPlaceholder(),
@@ -79,23 +81,18 @@ extension $OutboundKeepAliveMessageCopyWith on OutboundKeepAliveMessage {
 
 OutboundKeepAliveMessage _$OutboundKeepAliveMessageFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'OutboundKeepAliveMessage',
-  json,
-  ($checkedConvert) {
-    final val = OutboundKeepAliveMessage(
-      messageId: $checkedConvert('MessageId', (v) => v as String?),
-      messageType: $checkedConvert(
-        'MessageType',
-        (v) =>
-            $enumDecodeNullable(_$SessionMessageTypeEnumMap, v) ??
-            SessionMessageType.keepAlive,
-      ),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'messageId': 'MessageId', 'messageType': 'MessageType'},
-);
+) => $checkedCreate('OutboundKeepAliveMessage', json, ($checkedConvert) {
+  final val = OutboundKeepAliveMessage(
+    messageId: $checkedConvert('MessageId', (v) => v as String?),
+    messageType: $checkedConvert(
+      'MessageType',
+      (v) =>
+          $enumDecodeNullable(_$SessionMessageTypeEnumMap, v) ??
+          SessionMessageType.keepAlive,
+    ),
+  );
+  return val;
+}, fieldKeyMap: const {'messageId': 'MessageId', 'messageType': 'MessageType'});
 
 Map<String, dynamic> _$OutboundKeepAliveMessageToJson(
   OutboundKeepAliveMessage instance,

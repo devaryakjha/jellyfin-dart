@@ -34,7 +34,8 @@ abstract class _$ChannelFeaturesCWProxy {
   ChannelFeatures supportsContentDownloading(bool? supportsContentDownloading);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ChannelFeatures(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ChannelFeatures(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -109,14 +110,15 @@ class _$ChannelFeaturesCWProxyImpl implements _$ChannelFeaturesCWProxy {
     bool? supportsContentDownloading,
   ) => call(supportsContentDownloading: supportsContentDownloading);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ChannelFeatures(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ChannelFeatures(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// ChannelFeatures(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   ChannelFeatures call({
     Object? name = const $CopyWithPlaceholder(),
     Object? id = const $CopyWithPlaceholder(),

@@ -24,7 +24,8 @@ abstract class _$MetadataEditorInfoCWProxy {
   );
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MetadataEditorInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MetadataEditorInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -73,14 +74,15 @@ class _$MetadataEditorInfoCWProxyImpl implements _$MetadataEditorInfoCWProxy {
     List<NameValuePair>? contentTypeOptions,
   ) => call(contentTypeOptions: contentTypeOptions);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MetadataEditorInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MetadataEditorInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// MetadataEditorInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   MetadataEditorInfo call({
     Object? parentalRatingOptions = const $CopyWithPlaceholder(),
     Object? countries = const $CopyWithPlaceholder(),

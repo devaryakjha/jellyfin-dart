@@ -66,7 +66,8 @@ abstract class _$NetworkConfigurationCWProxy {
   );
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `NetworkConfiguration(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NetworkConfiguration(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -206,14 +207,15 @@ class _$NetworkConfigurationCWProxyImpl
     bool? isRemoteIPFilterBlacklist,
   ) => call(isRemoteIPFilterBlacklist: isRemoteIPFilterBlacklist);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `NetworkConfiguration(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NetworkConfiguration(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// NetworkConfiguration(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   NetworkConfiguration call({
     Object? baseUrl = const $CopyWithPlaceholder(),
     Object? enableHttps = const $CopyWithPlaceholder(),

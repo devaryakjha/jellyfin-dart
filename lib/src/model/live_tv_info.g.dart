@@ -14,7 +14,8 @@ abstract class _$LiveTvInfoCWProxy {
   LiveTvInfo enabledUsers(List<String>? enabledUsers);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LiveTvInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LiveTvInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -45,14 +46,15 @@ class _$LiveTvInfoCWProxyImpl implements _$LiveTvInfoCWProxy {
   LiveTvInfo enabledUsers(List<String>? enabledUsers) =>
       call(enabledUsers: enabledUsers);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LiveTvInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LiveTvInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// LiveTvInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   LiveTvInfo call({
     Object? services = const $CopyWithPlaceholder(),
     Object? isEnabled = const $CopyWithPlaceholder(),

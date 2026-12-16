@@ -50,7 +50,8 @@ abstract class _$PlaybackProgressInfoCWProxy {
   PlaybackProgressInfo playlistItemId(String? playlistItemId);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlaybackProgressInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaybackProgressInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -168,14 +169,15 @@ class _$PlaybackProgressInfoCWProxyImpl
   PlaybackProgressInfo playlistItemId(String? playlistItemId) =>
       call(playlistItemId: playlistItemId);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlaybackProgressInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaybackProgressInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// PlaybackProgressInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   PlaybackProgressInfo call({
     Object? canSeek = const $CopyWithPlaceholder(),
     Object? item = const $CopyWithPlaceholder(),

@@ -14,7 +14,8 @@ abstract class _$SetChannelMappingDtoCWProxy {
   SetChannelMappingDto providerChannelId(String providerChannelId);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SetChannelMappingDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SetChannelMappingDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -47,14 +48,15 @@ class _$SetChannelMappingDtoCWProxyImpl
   SetChannelMappingDto providerChannelId(String providerChannelId) =>
       call(providerChannelId: providerChannelId);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SetChannelMappingDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SetChannelMappingDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SetChannelMappingDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SetChannelMappingDto call({
     Object? providerId = const $CopyWithPlaceholder(),
     Object? tunerChannelId = const $CopyWithPlaceholder(),

@@ -24,7 +24,8 @@ abstract class _$PluginInfoCWProxy {
   PluginInfo status(PluginStatus? status);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PluginInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PluginInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -75,14 +76,15 @@ class _$PluginInfoCWProxyImpl implements _$PluginInfoCWProxy {
   @override
   PluginInfo status(PluginStatus? status) => call(status: status);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PluginInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PluginInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// PluginInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   PluginInfo call({
     Object? name = const $CopyWithPlaceholder(),
     Object? version = const $CopyWithPlaceholder(),

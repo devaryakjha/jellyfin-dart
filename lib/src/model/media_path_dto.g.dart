@@ -14,7 +14,8 @@ abstract class _$MediaPathDtoCWProxy {
   MediaPathDto pathInfo(MediaPathInfo? pathInfo);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MediaPathDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MediaPathDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -39,14 +40,15 @@ class _$MediaPathDtoCWProxyImpl implements _$MediaPathDtoCWProxy {
   @override
   MediaPathDto pathInfo(MediaPathInfo? pathInfo) => call(pathInfo: pathInfo);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MediaPathDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MediaPathDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// MediaPathDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   MediaPathDto call({
     Object? name = const $CopyWithPlaceholder(),
     Object? path = const $CopyWithPlaceholder(),
@@ -80,30 +82,21 @@ extension $MediaPathDtoCopyWith on MediaPathDto {
 // JsonSerializableGenerator
 // **************************************************************************
 
-MediaPathDto _$MediaPathDtoFromJson(Map<String, dynamic> json) =>
-    $checkedCreate(
-      'MediaPathDto',
-      json,
-      ($checkedConvert) {
-        $checkKeys(json, requiredKeys: const ['Name']);
-        final val = MediaPathDto(
-          name: $checkedConvert('Name', (v) => v as String),
-          path: $checkedConvert('Path', (v) => v as String?),
-          pathInfo: $checkedConvert(
-            'PathInfo',
-            (v) => v == null
-                ? null
-                : MediaPathInfo.fromJson(v as Map<String, dynamic>),
-          ),
-        );
-        return val;
-      },
-      fieldKeyMap: const {
-        'name': 'Name',
-        'path': 'Path',
-        'pathInfo': 'PathInfo',
-      },
-    );
+MediaPathDto _$MediaPathDtoFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate('MediaPathDto', json, ($checkedConvert) {
+  $checkKeys(json, requiredKeys: const ['Name']);
+  final val = MediaPathDto(
+    name: $checkedConvert('Name', (v) => v as String),
+    path: $checkedConvert('Path', (v) => v as String?),
+    pathInfo: $checkedConvert(
+      'PathInfo',
+      (v) =>
+          v == null ? null : MediaPathInfo.fromJson(v as Map<String, dynamic>),
+    ),
+  );
+  return val;
+}, fieldKeyMap: const {'name': 'Name', 'path': 'Path', 'pathInfo': 'PathInfo'});
 
 Map<String, dynamic> _$MediaPathDtoToJson(MediaPathDto instance) =>
     <String, dynamic>{

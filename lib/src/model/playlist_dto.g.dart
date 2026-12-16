@@ -14,7 +14,8 @@ abstract class _$PlaylistDtoCWProxy {
   PlaylistDto itemIds(List<String>? itemIds);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlaylistDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaylistDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -44,14 +45,15 @@ class _$PlaylistDtoCWProxyImpl implements _$PlaylistDtoCWProxy {
   @override
   PlaylistDto itemIds(List<String>? itemIds) => call(itemIds: itemIds);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlaylistDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaylistDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// PlaylistDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   PlaylistDto call({
     Object? openAccess = const $CopyWithPlaceholder(),
     Object? shares = const $CopyWithPlaceholder(),

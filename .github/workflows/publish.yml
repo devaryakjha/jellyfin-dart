@@ -1,4 +1,4 @@
-name: Publish to pub.dev
+name: Publish to pub.dev and GitHub
 on:
   push:
     tags: ['v[0-9]+.[0-9]+.[0-9]+*']
@@ -22,7 +22,29 @@ jobs:
           persist-credentials: false
       - name: Verify release tag
         run: test "$GITHUB_REF_NAME" = "v$(awk '/^version:/ {print $2}' pubspec.yaml)"
+      - name: Validate changelog before publishing
+        run: bash tool/release_notes.sh "${GITHUB_REF_NAME#v}" < CHANGELOG.md > /dev/null
       - uses: dart-lang/setup-dart@v1
       - run: dart pub get
       - run: dart pub publish --dry-run
       - run: dart pub publish --force
+
+  release:
+    needs: publish
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Create GitHub release from the tagged changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          bash tool/release_notes.sh "$version" < CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          flags=()
+          if [[ "${version%%+*}" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "jellyfin_dart $version" --notes-file "$RUNNER_TEMP/notes.md" "${flags[@]}"

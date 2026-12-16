@@ -18,7 +18,8 @@ abstract class _$MediaSegmentDtoCWProxy {
   MediaSegmentDto endTicks(int? endTicks);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MediaSegmentDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MediaSegmentDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -55,14 +56,15 @@ class _$MediaSegmentDtoCWProxyImpl implements _$MediaSegmentDtoCWProxy {
   @override
   MediaSegmentDto endTicks(int? endTicks) => call(endTicks: endTicks);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MediaSegmentDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MediaSegmentDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// MediaSegmentDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   MediaSegmentDto call({
     Object? id = const $CopyWithPlaceholder(),
     Object? itemId = const $CopyWithPlaceholder(),

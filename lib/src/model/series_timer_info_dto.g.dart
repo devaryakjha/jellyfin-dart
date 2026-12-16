@@ -80,7 +80,8 @@ abstract class _$SeriesTimerInfoDtoCWProxy {
   SeriesTimerInfoDto parentPrimaryImageTag(String? parentPrimaryImageTag);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SeriesTimerInfoDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SeriesTimerInfoDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -263,14 +264,15 @@ class _$SeriesTimerInfoDtoCWProxyImpl implements _$SeriesTimerInfoDtoCWProxy {
   SeriesTimerInfoDto parentPrimaryImageTag(String? parentPrimaryImageTag) =>
       call(parentPrimaryImageTag: parentPrimaryImageTag);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SeriesTimerInfoDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SeriesTimerInfoDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SeriesTimerInfoDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SeriesTimerInfoDto call({
     Object? id = const $CopyWithPlaceholder(),
     Object? type = const $CopyWithPlaceholder(),

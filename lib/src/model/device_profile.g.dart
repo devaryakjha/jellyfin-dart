@@ -34,7 +34,8 @@ abstract class _$DeviceProfileCWProxy {
   DeviceProfile subtitleProfiles(List<SubtitleProfile>? subtitleProfiles);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DeviceProfile(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DeviceProfile(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -107,14 +108,15 @@ class _$DeviceProfileCWProxyImpl implements _$DeviceProfileCWProxy {
   DeviceProfile subtitleProfiles(List<SubtitleProfile>? subtitleProfiles) =>
       call(subtitleProfiles: subtitleProfiles);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DeviceProfile(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DeviceProfile(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// DeviceProfile(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   DeviceProfile call({
     Object? name = const $CopyWithPlaceholder(),
     Object? id = const $CopyWithPlaceholder(),

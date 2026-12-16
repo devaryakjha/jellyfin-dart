@@ -28,7 +28,8 @@ abstract class _$RemoteImageInfoCWProxy {
   RemoteImageInfo ratingType(RatingType? ratingType);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `RemoteImageInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RemoteImageInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -89,14 +90,15 @@ class _$RemoteImageInfoCWProxyImpl implements _$RemoteImageInfoCWProxy {
   RemoteImageInfo ratingType(RatingType? ratingType) =>
       call(ratingType: ratingType);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `RemoteImageInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RemoteImageInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// RemoteImageInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   RemoteImageInfo call({
     Object? providerName = const $CopyWithPlaceholder(),
     Object? url = const $CopyWithPlaceholder(),

@@ -20,7 +20,8 @@ abstract class _$ConfigurationPageInfoCWProxy {
   ConfigurationPageInfo pluginId(String? pluginId);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ConfigurationPageInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ConfigurationPageInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -65,14 +66,15 @@ class _$ConfigurationPageInfoCWProxyImpl
   @override
   ConfigurationPageInfo pluginId(String? pluginId) => call(pluginId: pluginId);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ConfigurationPageInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ConfigurationPageInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// ConfigurationPageInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   ConfigurationPageInfo call({
     Object? name = const $CopyWithPlaceholder(),
     Object? enableInMainMenu = const $CopyWithPlaceholder(),

@@ -10,7 +10,8 @@ abstract class _$MediaUpdateInfoDtoCWProxy {
   MediaUpdateInfoDto updates(List<MediaUpdateInfoPathDto>? updates);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MediaUpdateInfoDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MediaUpdateInfoDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -30,14 +31,15 @@ class _$MediaUpdateInfoDtoCWProxyImpl implements _$MediaUpdateInfoDtoCWProxy {
   MediaUpdateInfoDto updates(List<MediaUpdateInfoPathDto>? updates) =>
       call(updates: updates);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MediaUpdateInfoDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MediaUpdateInfoDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// MediaUpdateInfoDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   MediaUpdateInfoDto call({Object? updates = const $CopyWithPlaceholder()}) {
     return MediaUpdateInfoDto(
       updates: updates == const $CopyWithPlaceholder()

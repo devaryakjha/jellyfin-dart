@@ -12,7 +12,8 @@ abstract class _$PlaylistUserPermissionsCWProxy {
   PlaylistUserPermissions canEdit(bool? canEdit);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlaylistUserPermissions(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaylistUserPermissions(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -35,14 +36,15 @@ class _$PlaylistUserPermissionsCWProxyImpl
   @override
   PlaylistUserPermissions canEdit(bool? canEdit) => call(canEdit: canEdit);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlaylistUserPermissions(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaylistUserPermissions(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// PlaylistUserPermissions(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   PlaylistUserPermissions call({
     Object? userId = const $CopyWithPlaceholder(),
     Object? canEdit = const $CopyWithPlaceholder(),
@@ -74,18 +76,13 @@ extension $PlaylistUserPermissionsCopyWith on PlaylistUserPermissions {
 
 PlaylistUserPermissions _$PlaylistUserPermissionsFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'PlaylistUserPermissions',
-  json,
-  ($checkedConvert) {
-    final val = PlaylistUserPermissions(
-      userId: $checkedConvert('UserId', (v) => v as String?),
-      canEdit: $checkedConvert('CanEdit', (v) => v as bool?),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'userId': 'UserId', 'canEdit': 'CanEdit'},
-);
+) => $checkedCreate('PlaylistUserPermissions', json, ($checkedConvert) {
+  final val = PlaylistUserPermissions(
+    userId: $checkedConvert('UserId', (v) => v as String?),
+    canEdit: $checkedConvert('CanEdit', (v) => v as bool?),
+  );
+  return val;
+}, fieldKeyMap: const {'userId': 'UserId', 'canEdit': 'CanEdit'});
 
 Map<String, dynamic> _$PlaylistUserPermissionsToJson(
   PlaylistUserPermissions instance,

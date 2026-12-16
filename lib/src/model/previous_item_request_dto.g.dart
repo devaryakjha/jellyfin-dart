@@ -10,7 +10,8 @@ abstract class _$PreviousItemRequestDtoCWProxy {
   PreviousItemRequestDto playlistItemId(String? playlistItemId);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PreviousItemRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PreviousItemRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -31,14 +32,15 @@ class _$PreviousItemRequestDtoCWProxyImpl
   PreviousItemRequestDto playlistItemId(String? playlistItemId) =>
       call(playlistItemId: playlistItemId);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PreviousItemRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PreviousItemRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// PreviousItemRequestDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   PreviousItemRequestDto call({
     Object? playlistItemId = const $CopyWithPlaceholder(),
   }) {
@@ -65,17 +67,12 @@ extension $PreviousItemRequestDtoCopyWith on PreviousItemRequestDto {
 
 PreviousItemRequestDto _$PreviousItemRequestDtoFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'PreviousItemRequestDto',
-  json,
-  ($checkedConvert) {
-    final val = PreviousItemRequestDto(
-      playlistItemId: $checkedConvert('PlaylistItemId', (v) => v as String?),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'playlistItemId': 'PlaylistItemId'},
-);
+) => $checkedCreate('PreviousItemRequestDto', json, ($checkedConvert) {
+  final val = PreviousItemRequestDto(
+    playlistItemId: $checkedConvert('PlaylistItemId', (v) => v as String?),
+  );
+  return val;
+}, fieldKeyMap: const {'playlistItemId': 'PlaylistItemId'});
 
 Map<String, dynamic> _$PreviousItemRequestDtoToJson(
   PreviousItemRequestDto instance,

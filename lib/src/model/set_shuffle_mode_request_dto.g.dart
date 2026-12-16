@@ -10,7 +10,8 @@ abstract class _$SetShuffleModeRequestDtoCWProxy {
   SetShuffleModeRequestDto mode(GroupShuffleMode? mode);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SetShuffleModeRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SetShuffleModeRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -30,14 +31,15 @@ class _$SetShuffleModeRequestDtoCWProxyImpl
   @override
   SetShuffleModeRequestDto mode(GroupShuffleMode? mode) => call(mode: mode);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SetShuffleModeRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SetShuffleModeRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SetShuffleModeRequestDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SetShuffleModeRequestDto call({Object? mode = const $CopyWithPlaceholder()}) {
     return SetShuffleModeRequestDto(
       mode: mode == const $CopyWithPlaceholder()

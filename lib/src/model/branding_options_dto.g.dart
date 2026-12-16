@@ -14,7 +14,8 @@ abstract class _$BrandingOptionsDtoCWProxy {
   BrandingOptionsDto splashscreenEnabled(bool? splashscreenEnabled);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `BrandingOptionsDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BrandingOptionsDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -45,14 +46,15 @@ class _$BrandingOptionsDtoCWProxyImpl implements _$BrandingOptionsDtoCWProxy {
   BrandingOptionsDto splashscreenEnabled(bool? splashscreenEnabled) =>
       call(splashscreenEnabled: splashscreenEnabled);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `BrandingOptionsDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BrandingOptionsDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// BrandingOptionsDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   BrandingOptionsDto call({
     Object? loginDisclaimer = const $CopyWithPlaceholder(),
     Object? customCss = const $CopyWithPlaceholder(),

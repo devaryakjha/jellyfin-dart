@@ -28,7 +28,8 @@ abstract class _$LyricMetadataCWProxy {
   LyricMetadata isSynced(bool? isSynced);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LyricMetadata(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LyricMetadata(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -85,14 +86,15 @@ class _$LyricMetadataCWProxyImpl implements _$LyricMetadataCWProxy {
   @override
   LyricMetadata isSynced(bool? isSynced) => call(isSynced: isSynced);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LyricMetadata(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LyricMetadata(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// LyricMetadata(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   LyricMetadata call({
     Object? artist = const $CopyWithPlaceholder(),
     Object? album = const $CopyWithPlaceholder(),

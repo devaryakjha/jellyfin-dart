@@ -12,7 +12,8 @@ abstract class _$NameIdPairCWProxy {
   NameIdPair id(String? id);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `NameIdPair(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NameIdPair(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -34,14 +35,15 @@ class _$NameIdPairCWProxyImpl implements _$NameIdPairCWProxy {
   @override
   NameIdPair id(String? id) => call(id: id);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `NameIdPair(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NameIdPair(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// NameIdPair(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   NameIdPair call({
     Object? name = const $CopyWithPlaceholder(),
     Object? id = const $CopyWithPlaceholder(),

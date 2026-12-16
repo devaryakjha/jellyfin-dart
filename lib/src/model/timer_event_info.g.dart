@@ -12,7 +12,8 @@ abstract class _$TimerEventInfoCWProxy {
   TimerEventInfo programId(String? programId);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `TimerEventInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TimerEventInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -34,14 +35,15 @@ class _$TimerEventInfoCWProxyImpl implements _$TimerEventInfoCWProxy {
   @override
   TimerEventInfo programId(String? programId) => call(programId: programId);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `TimerEventInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TimerEventInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// TimerEventInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   TimerEventInfo call({
     Object? id = const $CopyWithPlaceholder(),
     Object? programId = const $CopyWithPlaceholder(),

@@ -136,7 +136,8 @@ abstract class _$MediaStreamCWProxy {
   MediaStream isAnamorphic(bool? isAnamorphic);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MediaStream(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MediaStream(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -445,14 +446,15 @@ class _$MediaStreamCWProxyImpl implements _$MediaStreamCWProxy {
   MediaStream isAnamorphic(bool? isAnamorphic) =>
       call(isAnamorphic: isAnamorphic);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MediaStream(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MediaStream(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// MediaStream(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   MediaStream call({
     Object? codec = const $CopyWithPlaceholder(),
     Object? codecTag = const $CopyWithPlaceholder(),

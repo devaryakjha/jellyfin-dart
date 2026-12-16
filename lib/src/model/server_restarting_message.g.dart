@@ -12,7 +12,8 @@ abstract class _$ServerRestartingMessageCWProxy {
   ServerRestartingMessage messageType(SessionMessageType? messageType);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ServerRestartingMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ServerRestartingMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -40,14 +41,15 @@ class _$ServerRestartingMessageCWProxyImpl
   ServerRestartingMessage messageType(SessionMessageType? messageType) =>
       call(messageType: messageType);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ServerRestartingMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ServerRestartingMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// ServerRestartingMessage(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   ServerRestartingMessage call({
     Object? messageId = const $CopyWithPlaceholder(),
     Object? messageType = const $CopyWithPlaceholder(),
@@ -79,23 +81,18 @@ extension $ServerRestartingMessageCopyWith on ServerRestartingMessage {
 
 ServerRestartingMessage _$ServerRestartingMessageFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'ServerRestartingMessage',
-  json,
-  ($checkedConvert) {
-    final val = ServerRestartingMessage(
-      messageId: $checkedConvert('MessageId', (v) => v as String?),
-      messageType: $checkedConvert(
-        'MessageType',
-        (v) =>
-            $enumDecodeNullable(_$SessionMessageTypeEnumMap, v) ??
-            SessionMessageType.serverRestarting,
-      ),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'messageId': 'MessageId', 'messageType': 'MessageType'},
-);
+) => $checkedCreate('ServerRestartingMessage', json, ($checkedConvert) {
+  final val = ServerRestartingMessage(
+    messageId: $checkedConvert('MessageId', (v) => v as String?),
+    messageType: $checkedConvert(
+      'MessageType',
+      (v) =>
+          $enumDecodeNullable(_$SessionMessageTypeEnumMap, v) ??
+          SessionMessageType.serverRestarting,
+    ),
+  );
+  return val;
+}, fieldKeyMap: const {'messageId': 'MessageId', 'messageType': 'MessageType'});
 
 Map<String, dynamic> _$ServerRestartingMessageToJson(
   ServerRestartingMessage instance,

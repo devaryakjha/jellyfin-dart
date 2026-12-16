@@ -12,7 +12,8 @@ abstract class _$ExternalUrlCWProxy {
   ExternalUrl url(String? url);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ExternalUrl(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ExternalUrl(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -34,14 +35,15 @@ class _$ExternalUrlCWProxyImpl implements _$ExternalUrlCWProxy {
   @override
   ExternalUrl url(String? url) => call(url: url);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ExternalUrl(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ExternalUrl(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// ExternalUrl(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   ExternalUrl call({
     Object? name = const $CopyWithPlaceholder(),
     Object? url = const $CopyWithPlaceholder(),

@@ -14,7 +14,8 @@ abstract class _$ForceKeepAliveMessageCWProxy {
   ForceKeepAliveMessage messageType(SessionMessageType? messageType);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ForceKeepAliveMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ForceKeepAliveMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -46,14 +47,15 @@ class _$ForceKeepAliveMessageCWProxyImpl
   ForceKeepAliveMessage messageType(SessionMessageType? messageType) =>
       call(messageType: messageType);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ForceKeepAliveMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ForceKeepAliveMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// ForceKeepAliveMessage(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   ForceKeepAliveMessage call({
     Object? data = const $CopyWithPlaceholder(),
     Object? messageId = const $CopyWithPlaceholder(),

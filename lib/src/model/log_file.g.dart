@@ -16,7 +16,8 @@ abstract class _$LogFileCWProxy {
   LogFile name(String? name);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LogFile(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LogFile(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -50,14 +51,15 @@ class _$LogFileCWProxyImpl implements _$LogFileCWProxy {
   @override
   LogFile name(String? name) => call(name: name);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LogFile(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LogFile(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// LogFile(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   LogFile call({
     Object? dateCreated = const $CopyWithPlaceholder(),
     Object? dateModified = const $CopyWithPlaceholder(),

@@ -34,7 +34,8 @@ abstract class _$TrickplayOptionsCWProxy {
   TrickplayOptions processThreads(int? processThreads);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `TrickplayOptions(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TrickplayOptions(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -108,14 +109,15 @@ class _$TrickplayOptionsCWProxyImpl implements _$TrickplayOptionsCWProxy {
   TrickplayOptions processThreads(int? processThreads) =>
       call(processThreads: processThreads);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `TrickplayOptions(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TrickplayOptions(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// TrickplayOptions(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   TrickplayOptions call({
     Object? enableHwAcceleration = const $CopyWithPlaceholder(),
     Object? enableHwEncoding = const $CopyWithPlaceholder(),

@@ -10,7 +10,8 @@ abstract class _$SetPlaylistItemRequestDtoCWProxy {
   SetPlaylistItemRequestDto playlistItemId(String? playlistItemId);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SetPlaylistItemRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SetPlaylistItemRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -31,14 +32,15 @@ class _$SetPlaylistItemRequestDtoCWProxyImpl
   SetPlaylistItemRequestDto playlistItemId(String? playlistItemId) =>
       call(playlistItemId: playlistItemId);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SetPlaylistItemRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SetPlaylistItemRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SetPlaylistItemRequestDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SetPlaylistItemRequestDto call({
     Object? playlistItemId = const $CopyWithPlaceholder(),
   }) {
@@ -65,17 +67,12 @@ extension $SetPlaylistItemRequestDtoCopyWith on SetPlaylistItemRequestDto {
 
 SetPlaylistItemRequestDto _$SetPlaylistItemRequestDtoFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'SetPlaylistItemRequestDto',
-  json,
-  ($checkedConvert) {
-    final val = SetPlaylistItemRequestDto(
-      playlistItemId: $checkedConvert('PlaylistItemId', (v) => v as String?),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'playlistItemId': 'PlaylistItemId'},
-);
+) => $checkedCreate('SetPlaylistItemRequestDto', json, ($checkedConvert) {
+  final val = SetPlaylistItemRequestDto(
+    playlistItemId: $checkedConvert('PlaylistItemId', (v) => v as String?),
+  );
+  return val;
+}, fieldKeyMap: const {'playlistItemId': 'PlaylistItemId'});
 
 Map<String, dynamic> _$SetPlaylistItemRequestDtoToJson(
   SetPlaylistItemRequestDto instance,

@@ -16,7 +16,8 @@ abstract class _$ContainerProfileCWProxy {
   ContainerProfile subContainer(String? subContainer);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ContainerProfile(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ContainerProfile(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -51,14 +52,15 @@ class _$ContainerProfileCWProxyImpl implements _$ContainerProfileCWProxy {
   ContainerProfile subContainer(String? subContainer) =>
       call(subContainer: subContainer);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ContainerProfile(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ContainerProfile(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// ContainerProfile(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   ContainerProfile call({
     Object? type = const $CopyWithPlaceholder(),
     Object? conditions = const $CopyWithPlaceholder(),

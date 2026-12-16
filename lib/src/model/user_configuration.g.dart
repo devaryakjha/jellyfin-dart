@@ -44,7 +44,8 @@ abstract class _$UserConfigurationCWProxy {
   UserConfiguration castReceiverId(String? castReceiverId);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UserConfiguration(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UserConfiguration(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -144,14 +145,15 @@ class _$UserConfigurationCWProxyImpl implements _$UserConfigurationCWProxy {
   UserConfiguration castReceiverId(String? castReceiverId) =>
       call(castReceiverId: castReceiverId);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UserConfiguration(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UserConfiguration(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// UserConfiguration(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   UserConfiguration call({
     Object? audioLanguagePreference = const $CopyWithPlaceholder(),
     Object? playDefaultAudioTrack = const $CopyWithPlaceholder(),

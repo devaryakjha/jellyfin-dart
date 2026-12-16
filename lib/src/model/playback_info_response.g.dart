@@ -14,7 +14,8 @@ abstract class _$PlaybackInfoResponseCWProxy {
   PlaybackInfoResponse errorCode(PlaybackErrorCode? errorCode);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlaybackInfoResponse(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaybackInfoResponse(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -47,14 +48,15 @@ class _$PlaybackInfoResponseCWProxyImpl
   PlaybackInfoResponse errorCode(PlaybackErrorCode? errorCode) =>
       call(errorCode: errorCode);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlaybackInfoResponse(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaybackInfoResponse(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// PlaybackInfoResponse(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   PlaybackInfoResponse call({
     Object? mediaSources = const $CopyWithPlaceholder(),
     Object? playSessionId = const $CopyWithPlaceholder(),

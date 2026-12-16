@@ -30,7 +30,8 @@ abstract class _$SeriesInfoCWProxy {
   SeriesInfo isAutomated(bool? isAutomated);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SeriesInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SeriesInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -97,14 +98,15 @@ class _$SeriesInfoCWProxyImpl implements _$SeriesInfoCWProxy {
   @override
   SeriesInfo isAutomated(bool? isAutomated) => call(isAutomated: isAutomated);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SeriesInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SeriesInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SeriesInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SeriesInfo call({
     Object? name = const $CopyWithPlaceholder(),
     Object? originalTitle = const $CopyWithPlaceholder(),

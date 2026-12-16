@@ -18,7 +18,8 @@ abstract class _$FolderStorageDtoCWProxy {
   FolderStorageDto deviceId(String? deviceId);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `FolderStorageDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `FolderStorageDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -56,14 +57,15 @@ class _$FolderStorageDtoCWProxyImpl implements _$FolderStorageDtoCWProxy {
   @override
   FolderStorageDto deviceId(String? deviceId) => call(deviceId: deviceId);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `FolderStorageDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `FolderStorageDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// FolderStorageDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   FolderStorageDto call({
     Object? path = const $CopyWithPlaceholder(),
     Object? freeSpace = const $CopyWithPlaceholder(),

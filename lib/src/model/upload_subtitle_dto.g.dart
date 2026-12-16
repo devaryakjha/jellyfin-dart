@@ -18,7 +18,8 @@ abstract class _$UploadSubtitleDtoCWProxy {
   UploadSubtitleDto data(String data);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UploadSubtitleDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UploadSubtitleDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -56,14 +57,15 @@ class _$UploadSubtitleDtoCWProxyImpl implements _$UploadSubtitleDtoCWProxy {
   @override
   UploadSubtitleDto data(String data) => call(data: data);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UploadSubtitleDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UploadSubtitleDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// UploadSubtitleDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   UploadSubtitleDto call({
     Object? language = const $CopyWithPlaceholder(),
     Object? format = const $CopyWithPlaceholder(),

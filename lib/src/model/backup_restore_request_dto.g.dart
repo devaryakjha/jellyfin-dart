@@ -10,7 +10,8 @@ abstract class _$BackupRestoreRequestDtoCWProxy {
   BackupRestoreRequestDto archiveFileName(String? archiveFileName);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `BackupRestoreRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BackupRestoreRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -31,14 +32,15 @@ class _$BackupRestoreRequestDtoCWProxyImpl
   BackupRestoreRequestDto archiveFileName(String? archiveFileName) =>
       call(archiveFileName: archiveFileName);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `BackupRestoreRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BackupRestoreRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// BackupRestoreRequestDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   BackupRestoreRequestDto call({
     Object? archiveFileName = const $CopyWithPlaceholder(),
   }) {
@@ -65,17 +67,12 @@ extension $BackupRestoreRequestDtoCopyWith on BackupRestoreRequestDto {
 
 BackupRestoreRequestDto _$BackupRestoreRequestDtoFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'BackupRestoreRequestDto',
-  json,
-  ($checkedConvert) {
-    final val = BackupRestoreRequestDto(
-      archiveFileName: $checkedConvert('ArchiveFileName', (v) => v as String?),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'archiveFileName': 'ArchiveFileName'},
-);
+) => $checkedCreate('BackupRestoreRequestDto', json, ($checkedConvert) {
+  final val = BackupRestoreRequestDto(
+    archiveFileName: $checkedConvert('ArchiveFileName', (v) => v as String?),
+  );
+  return val;
+}, fieldKeyMap: const {'archiveFileName': 'ArchiveFileName'});
 
 Map<String, dynamic> _$BackupRestoreRequestDtoToJson(
   BackupRestoreRequestDto instance,

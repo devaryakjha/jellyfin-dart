@@ -12,7 +12,8 @@ abstract class _$InboundWebSocketMessageCWProxy {
   InboundWebSocketMessage messageType(SessionMessageType? messageType);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `InboundWebSocketMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `InboundWebSocketMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -36,14 +37,15 @@ class _$InboundWebSocketMessageCWProxyImpl
   InboundWebSocketMessage messageType(SessionMessageType? messageType) =>
       call(messageType: messageType);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `InboundWebSocketMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `InboundWebSocketMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// InboundWebSocketMessage(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   InboundWebSocketMessage call({
     Object? data = const $CopyWithPlaceholder(),
     Object? messageType = const $CopyWithPlaceholder(),
@@ -75,23 +77,18 @@ extension $InboundWebSocketMessageCopyWith on InboundWebSocketMessage {
 
 InboundWebSocketMessage _$InboundWebSocketMessageFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'InboundWebSocketMessage',
-  json,
-  ($checkedConvert) {
-    final val = InboundWebSocketMessage(
-      data: $checkedConvert('Data', (v) => v as String?),
-      messageType: $checkedConvert(
-        'MessageType',
-        (v) =>
-            $enumDecodeNullable(_$SessionMessageTypeEnumMap, v) ??
-            SessionMessageType.sessionsStop,
-      ),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'data': 'Data', 'messageType': 'MessageType'},
-);
+) => $checkedCreate('InboundWebSocketMessage', json, ($checkedConvert) {
+  final val = InboundWebSocketMessage(
+    data: $checkedConvert('Data', (v) => v as String?),
+    messageType: $checkedConvert(
+      'MessageType',
+      (v) =>
+          $enumDecodeNullable(_$SessionMessageTypeEnumMap, v) ??
+          SessionMessageType.sessionsStop,
+    ),
+  );
+  return val;
+}, fieldKeyMap: const {'data': 'Data', 'messageType': 'MessageType'});
 
 Map<String, dynamic> _$InboundWebSocketMessageToJson(
   InboundWebSocketMessage instance,

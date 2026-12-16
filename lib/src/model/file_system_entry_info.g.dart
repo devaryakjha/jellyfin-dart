@@ -14,7 +14,8 @@ abstract class _$FileSystemEntryInfoCWProxy {
   FileSystemEntryInfo type(FileSystemEntryType? type);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `FileSystemEntryInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `FileSystemEntryInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -43,14 +44,15 @@ class _$FileSystemEntryInfoCWProxyImpl implements _$FileSystemEntryInfoCWProxy {
   @override
   FileSystemEntryInfo type(FileSystemEntryType? type) => call(type: type);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `FileSystemEntryInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `FileSystemEntryInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// FileSystemEntryInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   FileSystemEntryInfo call({
     Object? name = const $CopyWithPlaceholder(),
     Object? path = const $CopyWithPlaceholder(),
@@ -86,22 +88,17 @@ extension $FileSystemEntryInfoCopyWith on FileSystemEntryInfo {
 // **************************************************************************
 
 FileSystemEntryInfo _$FileSystemEntryInfoFromJson(Map<String, dynamic> json) =>
-    $checkedCreate(
-      'FileSystemEntryInfo',
-      json,
-      ($checkedConvert) {
-        final val = FileSystemEntryInfo(
-          name: $checkedConvert('Name', (v) => v as String?),
-          path: $checkedConvert('Path', (v) => v as String?),
-          type: $checkedConvert(
-            'Type',
-            (v) => $enumDecodeNullable(_$FileSystemEntryTypeEnumMap, v),
-          ),
-        );
-        return val;
-      },
-      fieldKeyMap: const {'name': 'Name', 'path': 'Path', 'type': 'Type'},
-    );
+    $checkedCreate('FileSystemEntryInfo', json, ($checkedConvert) {
+      final val = FileSystemEntryInfo(
+        name: $checkedConvert('Name', (v) => v as String?),
+        path: $checkedConvert('Path', (v) => v as String?),
+        type: $checkedConvert(
+          'Type',
+          (v) => $enumDecodeNullable(_$FileSystemEntryTypeEnumMap, v),
+        ),
+      );
+      return val;
+    }, fieldKeyMap: const {'name': 'Name', 'path': 'Path', 'type': 'Type'});
 
 Map<String, dynamic> _$FileSystemEntryInfoToJson(
   FileSystemEntryInfo instance,

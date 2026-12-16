@@ -24,7 +24,8 @@ abstract class _$PlayRequestCWProxy {
   PlayRequest startIndex(int? startIndex);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlayRequest(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlayRequest(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -79,14 +80,15 @@ class _$PlayRequestCWProxyImpl implements _$PlayRequestCWProxy {
   @override
   PlayRequest startIndex(int? startIndex) => call(startIndex: startIndex);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlayRequest(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlayRequest(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// PlayRequest(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   PlayRequest call({
     Object? itemIds = const $CopyWithPlaceholder(),
     Object? startPositionTicks = const $CopyWithPlaceholder(),

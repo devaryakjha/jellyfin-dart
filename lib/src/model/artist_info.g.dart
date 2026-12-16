@@ -32,7 +32,8 @@ abstract class _$ArtistInfoCWProxy {
   ArtistInfo songInfos(List<SongInfo>? songInfos);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ArtistInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ArtistInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -103,14 +104,15 @@ class _$ArtistInfoCWProxyImpl implements _$ArtistInfoCWProxy {
   @override
   ArtistInfo songInfos(List<SongInfo>? songInfos) => call(songInfos: songInfos);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `ArtistInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ArtistInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// ArtistInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   ArtistInfo call({
     Object? name = const $CopyWithPlaceholder(),
     Object? originalTitle = const $CopyWithPlaceholder(),

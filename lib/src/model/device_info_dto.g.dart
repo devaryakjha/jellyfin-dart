@@ -30,7 +30,8 @@ abstract class _$DeviceInfoDtoCWProxy {
   DeviceInfoDto iconUrl(String? iconUrl);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DeviceInfoDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DeviceInfoDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -95,14 +96,15 @@ class _$DeviceInfoDtoCWProxyImpl implements _$DeviceInfoDtoCWProxy {
   @override
   DeviceInfoDto iconUrl(String? iconUrl) => call(iconUrl: iconUrl);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DeviceInfoDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DeviceInfoDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// DeviceInfoDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   DeviceInfoDto call({
     Object? name = const $CopyWithPlaceholder(),
     Object? customName = const $CopyWithPlaceholder(),

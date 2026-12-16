@@ -16,7 +16,8 @@ abstract class _$LyricLineCueCWProxy {
   LyricLineCue end(int? end);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LyricLineCue(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LyricLineCue(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -44,14 +45,15 @@ class _$LyricLineCueCWProxyImpl implements _$LyricLineCueCWProxy {
   @override
   LyricLineCue end(int? end) => call(end: end);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `LyricLineCue(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `LyricLineCue(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// LyricLineCue(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   LyricLineCue call({
     Object? position = const $CopyWithPlaceholder(),
     Object? endPosition = const $CopyWithPlaceholder(),

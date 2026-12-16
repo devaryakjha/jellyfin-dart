@@ -22,7 +22,8 @@ abstract class _$BaseItemPersonCWProxy {
   );
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `BaseItemPerson(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BaseItemPerson(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -66,14 +67,15 @@ class _$BaseItemPersonCWProxyImpl implements _$BaseItemPersonCWProxy {
     BaseItemPersonImageBlurHashes? imageBlurHashes,
   ) => call(imageBlurHashes: imageBlurHashes);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `BaseItemPerson(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BaseItemPerson(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// BaseItemPerson(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   BaseItemPerson call({
     Object? name = const $CopyWithPlaceholder(),
     Object? id = const $CopyWithPlaceholder(),

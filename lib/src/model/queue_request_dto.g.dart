@@ -12,7 +12,8 @@ abstract class _$QueueRequestDtoCWProxy {
   QueueRequestDto mode(GroupQueueMode? mode);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `QueueRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `QueueRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -34,14 +35,15 @@ class _$QueueRequestDtoCWProxyImpl implements _$QueueRequestDtoCWProxy {
   @override
   QueueRequestDto mode(GroupQueueMode? mode) => call(mode: mode);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `QueueRequestDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `QueueRequestDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// QueueRequestDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   QueueRequestDto call({
     Object? itemIds = const $CopyWithPlaceholder(),
     Object? mode = const $CopyWithPlaceholder(),

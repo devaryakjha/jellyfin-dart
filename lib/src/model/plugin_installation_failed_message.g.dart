@@ -14,7 +14,8 @@ abstract class _$PluginInstallationFailedMessageCWProxy {
   PluginInstallationFailedMessage messageType(SessionMessageType? messageType);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PluginInstallationFailedMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PluginInstallationFailedMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -48,14 +49,15 @@ class _$PluginInstallationFailedMessageCWProxyImpl
     SessionMessageType? messageType,
   ) => call(messageType: messageType);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PluginInstallationFailedMessage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PluginInstallationFailedMessage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// PluginInstallationFailedMessage(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   PluginInstallationFailedMessage call({
     Object? data = const $CopyWithPlaceholder(),
     Object? messageId = const $CopyWithPlaceholder(),

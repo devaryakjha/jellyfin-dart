@@ -42,7 +42,8 @@ abstract class _$PlaybackInfoDtoCWProxy {
   );
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlaybackInfoDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaybackInfoDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -141,14 +142,15 @@ class _$PlaybackInfoDtoCWProxyImpl implements _$PlaybackInfoDtoCWProxy {
     alwaysBurnInSubtitleWhenTranscoding: alwaysBurnInSubtitleWhenTranscoding,
   );
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PlaybackInfoDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaybackInfoDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// PlaybackInfoDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   PlaybackInfoDto call({
     Object? userId = const $CopyWithPlaceholder(),
     Object? maxStreamingBitrate = const $CopyWithPlaceholder(),

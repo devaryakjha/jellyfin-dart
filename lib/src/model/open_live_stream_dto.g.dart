@@ -40,7 +40,8 @@ abstract class _$OpenLiveStreamDtoCWProxy {
   );
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `OpenLiveStreamDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OpenLiveStreamDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -128,14 +129,15 @@ class _$OpenLiveStreamDtoCWProxyImpl implements _$OpenLiveStreamDtoCWProxy {
     List<MediaProtocol>? directPlayProtocols,
   ) => call(directPlayProtocols: directPlayProtocols);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `OpenLiveStreamDto(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OpenLiveStreamDto(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// OpenLiveStreamDto(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   OpenLiveStreamDto call({
     Object? openToken = const $CopyWithPlaceholder(),
     Object? userId = const $CopyWithPlaceholder(),

@@ -14,7 +14,8 @@ abstract class _$SyncPlayGroupJoinedUpdateCWProxy {
   SyncPlayGroupJoinedUpdate type(GroupUpdateType? type);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SyncPlayGroupJoinedUpdate(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SyncPlayGroupJoinedUpdate(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -44,14 +45,15 @@ class _$SyncPlayGroupJoinedUpdateCWProxyImpl
   @override
   SyncPlayGroupJoinedUpdate type(GroupUpdateType? type) => call(type: type);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SyncPlayGroupJoinedUpdate(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SyncPlayGroupJoinedUpdate(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// SyncPlayGroupJoinedUpdate(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   SyncPlayGroupJoinedUpdate call({
     Object? groupId = const $CopyWithPlaceholder(),
     Object? data = const $CopyWithPlaceholder(),
@@ -88,28 +90,23 @@ extension $SyncPlayGroupJoinedUpdateCopyWith on SyncPlayGroupJoinedUpdate {
 
 SyncPlayGroupJoinedUpdate _$SyncPlayGroupJoinedUpdateFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate(
-  'SyncPlayGroupJoinedUpdate',
-  json,
-  ($checkedConvert) {
-    final val = SyncPlayGroupJoinedUpdate(
-      groupId: $checkedConvert('GroupId', (v) => v as String?),
-      data: $checkedConvert(
-        'Data',
-        (v) =>
-            v == null ? null : GroupInfoDto.fromJson(v as Map<String, dynamic>),
-      ),
-      type: $checkedConvert(
-        'Type',
-        (v) =>
-            $enumDecodeNullable(_$GroupUpdateTypeEnumMap, v) ??
-            GroupUpdateType.groupJoined,
-      ),
-    );
-    return val;
-  },
-  fieldKeyMap: const {'groupId': 'GroupId', 'data': 'Data', 'type': 'Type'},
-);
+) => $checkedCreate('SyncPlayGroupJoinedUpdate', json, ($checkedConvert) {
+  final val = SyncPlayGroupJoinedUpdate(
+    groupId: $checkedConvert('GroupId', (v) => v as String?),
+    data: $checkedConvert(
+      'Data',
+      (v) =>
+          v == null ? null : GroupInfoDto.fromJson(v as Map<String, dynamic>),
+    ),
+    type: $checkedConvert(
+      'Type',
+      (v) =>
+          $enumDecodeNullable(_$GroupUpdateTypeEnumMap, v) ??
+          GroupUpdateType.groupJoined,
+    ),
+  );
+  return val;
+}, fieldKeyMap: const {'groupId': 'GroupId', 'data': 'Data', 'type': 'Type'});
 
 Map<String, dynamic> _$SyncPlayGroupJoinedUpdateToJson(
   SyncPlayGroupJoinedUpdate instance,

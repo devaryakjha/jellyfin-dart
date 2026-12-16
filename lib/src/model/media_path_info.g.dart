@@ -10,7 +10,8 @@ abstract class _$MediaPathInfoCWProxy {
   MediaPathInfo path(String? path);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MediaPathInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MediaPathInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -29,14 +30,15 @@ class _$MediaPathInfoCWProxyImpl implements _$MediaPathInfoCWProxy {
   @override
   MediaPathInfo path(String? path) => call(path: path);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MediaPathInfo(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MediaPathInfo(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// MediaPathInfo(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   MediaPathInfo call({Object? path = const $CopyWithPlaceholder()}) {
     return MediaPathInfo(
       path: path == const $CopyWithPlaceholder()
